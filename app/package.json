@@ -1,0 +1,56 @@
+{
+  "name": "sinema-bilet-sistemi",
+  "version": "1.0.0",
+  "description": "Sinema Bilgi, Seans ve Bilet Yonetim Sistemi - SQL Server + Node + Electron",
+  "main": "electron/main.js",
+  "private": true,
+  "author": "BMU1211 Proje Ekibi",
+  "license": "UNLICENSED",
+  "scripts": {
+    "baslat": "node server.js",
+    "electron": "electron .",
+    "exe": "electron-builder --win",
+    "exe-dizin": "electron-builder --win --dir"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "mssql": "^12.8.9",
+    "msnodesqlv8": "^6.3.1"
+  },
+  "devDependencies": {
+    "electron": "^45.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "tr.edu.bitliseren.bmu1211.sinema",
+    "productName": "Sinema Bilet Sistemi",
+    "artifactName": "SinemaBiletSistemi-${version}-${arch}.${ext}",
+    "npmRebuild": false,
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/msnodesqlv8/**"
+    ],
+    "files": [
+      "electron/**/*",
+      "public/**/*",
+      "sql/**/*",
+      "db.js",
+      "server.js",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    }
+  }
+}
