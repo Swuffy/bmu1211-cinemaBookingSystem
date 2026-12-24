@@ -10,7 +10,9 @@
 <body>
   <header class="ustbar">
     <div class="marka">
-      <div class="marka-ikon" aria-hidden="true">🎬</div>
+      <div class="marka-ikon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+      </div>
       <div>
         <div class="marka-ad">Sinema Bilet</div>
         <div class="marka-alt">Bilgi, Seans ve Bilet Yönetim Sistemi</div>
@@ -18,20 +20,23 @@
     </div>
 
     <nav class="gezinti" aria-label="Sayfalar">
-      <button class="sekme aktif" data-sayfa="filmler">Filmler</button>
-      <button class="sekme" data-sayfa="seanslar">Seanslar</button>
-      <button class="sekme" data-sayfa="satis">Bilet Satışı</button>
-      <button class="sekme" data-sayfa="biletler">Biletler</button>
-      <button class="sekme" data-sayfa="raporlar">Raporlar</button>
-      <button class="sekme" data-sayfa="salonlar">Salonlar</button>
+      <button type="button" class="sekme aktif" data-sayfa="filmler">Filmler</button>
+      <button type="button" class="sekme" data-sayfa="seanslar">Seanslar</button>
+      <button type="button" class="sekme" data-sayfa="satis">Bilet Satışı</button>
+      <button type="button" class="sekme" data-sayfa="biletler">Biletler</button>
+      <button type="button" class="sekme" data-sayfa="raporlar">Raporlar</button>
+      <button type="button" class="sekme" data-sayfa="salonlar">Salonlar</button>
     </nav>
 
     <div class="ustbar-sag">
-      <button id="durum-noktasi" class="durum-noktasi bilinmiyor" title="Bağlantı durumu">
+      <button id="durum-noktasi" type="button" class="durum-noktasi bilinmiyor" title="Bağlantı durumu">
         <span class="nokta"></span>
         <span id="durum-metni">Bağlanıyor…</span>
       </button>
-      <button id="ayarlar-ac" class="ikinci-dugme" title="Bağlantı ayarları">⚙ Ayarlar</button>
+      <button id="ayarlar-ac" type="button" class="ikinci-dugme" title="Bağlantı ayarları">
+        <svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
+        Ayarlar
+      </button>
     </div>
   </header>
 
@@ -76,7 +81,10 @@
           <select id="seans-tarih" class="girdi secim">
             <option value="">Tüm tarihler</option>
           </select>
-          <button id="seans-yenile" class="ikinci-dugme">↻ Yenile</button>
+          <button id="seans-yenile" type="button" class="ikinci-dugme">
+            <svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+            Yenile
+          </button>
         </div>
       </div>
       <div id="seans-liste" class="seans-liste"></div>
@@ -87,7 +95,7 @@
       <div class="sayfa-basi">
         <div>
           <h1>Bilet Satışı</h1>
-          <p class="alt-baslik">Seans ve koltuk seçin, tarifeyi belirleyip bileti satın alın.</p>
+          <p class="alt-baslik">Seans ve koltuk seçin, her koltuk için tarifeyi belirleyip bileti satın alın.</p>
         </div>
         <div class="araclar">
           <label class="etiket-ust" for="satis-seans">Seans seçimi</label>
@@ -124,11 +132,7 @@
             <div id="secili-koltuklar" class="secili-koltuklar">
               <span class="soluk">Henüz koltuk seçilmedi.</span>
             </div>
-          </div>
-
-          <div class="panel-bolum">
-            <div class="bolum-basi"><span>Tarife</span></div>
-            <div id="tarife-secenekleri" class="tarife-secenekleri"></div>
+            <p class="bolum-ipucu">Her koltuk için tarife ayrı ayrı seçilir.</p>
           </div>
 
           <div class="panel-bolum">
@@ -174,7 +178,10 @@
         </div>
         <div class="araclar">
           <input id="bilet-arama" class="girdi" type="search" placeholder="Müşteri, film veya bilet no ara…" />
-          <button id="bilet-yenile" class="ikinci-dugme">↻ Yenile</button>
+          <button id="bilet-yenile" type="button" class="ikinci-dugme">
+            <svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+            Yenile
+          </button>
         </div>
       </div>
       <div class="panel">
@@ -209,7 +216,10 @@
           <p class="alt-baslik">Görünümler (VIEW) ve özet sorgulardan üretilen anlık raporlar.</p>
         </div>
         <div class="araclar">
-          <button id="rapor-yenile" class="ikinci-dugme">↻ Yenile</button>
+          <button id="rapor-yenile" type="button" class="ikinci-dugme">
+            <svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+            Yenile
+          </button>
         </div>
       </div>
       <div id="rapor-kartlari" class="istatistik-grid"></div>
@@ -273,8 +283,13 @@
   <div id="ayarlar-modal" class="modal-ortu gizli" role="dialog" aria-modal="true" aria-labelledby="ayarlar-baslik">
     <div class="modal">
       <div class="modal-basi">
-        <h2 id="ayarlar-baslik">Bağlantı Ayarları</h2>
-        <button id="ayarlar-kapat" class="kapat-dugme" aria-label="Kapat">✕</button>
+        <div>
+          <h2 id="ayarlar-baslik">Bağlantı Ayarları</h2>
+          <p class="modal-aciklama">SQL Server sunucusunu, sürücüyü ve kimlik doğrulama yöntemini seçin.</p>
+        </div>
+        <button id="ayarlar-kapat" type="button" class="kapat-dugme" aria-label="Kapat">
+          <svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
       </div>
       <form id="ayarlar-form" class="modal-govde" autocomplete="off">
         <div class="form-alan">

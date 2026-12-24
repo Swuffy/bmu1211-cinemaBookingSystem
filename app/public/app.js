@@ -14,7 +14,7 @@
     seciliSeansNo: null,
     harita: null,
     seciliKoltuklar: new Map(),
-    seciliTarifeNo: null,
+    varsayilanTarifeNo: null,
     seciliMusteri: null,
     satisEdiliyor: false
   };
@@ -98,18 +98,21 @@
 
     if (d.veritabaniHazir) {
       nokta.classList.add('hazir');
-      $('#durum-metni').textContent = (d.ayarlar.database || 'SinemaDB') + ' · ' + (d.ayarlar.server || '');
+      $('#durum-metni').textContent = 'Bağlı';
+      nokta.title = 'Veritabanı bağlantısı kuruldu · ' + (d.ayarlar.database || 'SinemaDB');
       bant.classList.add('gizli');
       bant.classList.remove('hata');
     } else if (d.sunucuErisilebilir) {
       nokta.classList.add('kurulum');
       $('#durum-metni').textContent = 'Kurulum gerekli';
+      nokta.title = d.mesaj || 'Veritabanı kurulumu gerekiyor.';
       bant.classList.remove('gizli', 'hata');
       $('#uyari-metni').textContent = d.mesaj || 'Veritabanı kurulumu gerekiyor.';
       kurulumDugme.classList.remove('gizli');
     } else {
       nokta.classList.add('hata');
       $('#durum-metni').textContent = 'Bağlantı yok';
+      nokta.title = d.hata || d.mesaj || 'SQL Server bağlantısı kurulamadı.';
       bant.classList.remove('gizli');
       bant.classList.add('hata');
       $('#uyari-metni').textContent = d.hata || d.mesaj || 'SQL Server bağlantısı kurulamadı.';
@@ -345,7 +348,7 @@
   async function satisSayfasiHazirla() {
     if (!state.tarifeler.length || !state.filmler.length) await verileriYukle();
     satisSeansSecenekleriDoldur();
-    tarifeSecenekleriniCiz();
+    varsayilanTarifeAyarla();
     musteriListesiniCiz();
     seciliMusteriCiz();
     const secim = $('#satis-seans');
@@ -403,10 +406,10 @@
           .map((k) => {
             const tipSinif = k.KoltukTipi === 'VIP' ? ' tip-vip' : (k.KoltukTipi === 'Engelli' ? ' tip-engelli' : '');
             const engelli = k.Satildi ? ' disabled' : (seans.Basladi ? ' disabled' : '');
-            const baslik = `Sıra ${k.SiraNo}, Koltuk ${k.SutunNo} (${k.KoltukTipi}) — ${k.Satildi ? 'Satılmış' : 'Boş'}`;
+            const baslik = `Koltuk ${k.KoltukSira} (${k.KoltukTipi}) — ${k.Satildi ? 'Satılmış' : 'Boş'}`;
             return `<button type="button" class="koltuk${tipSinif}${k.Satildi ? ' satildi' : ''}"${engelli}
-              data-koltuk="${k.KoltukNo}" data-sira="${k.SiraNo}" data-sutun="${k.SutunNo}" data-tip="${esc(k.KoltukTipi)}"
-              title="${esc(baslik)}">${k.SutunNo}</button>`;
+              data-koltuk="${k.KoltukNo}" data-sira="${k.SiraNo}" data-sutun="${k.SutunNo}" data-koltuk-sira="${k.KoltukSira}" data-tip="${esc(k.KoltukTipi)}"
+              title="${esc(baslik)}">${k.KoltukSira}</button>`;
           }).join('');
         return `<div class="koltuk-satiri"><span class="sira-no">${sira}</span>${koltuklarHtml}</div>`;
       }).join('');
@@ -428,9 +431,11 @@
       }
       state.seciliKoltuklar.set(koltukNo, {
         KoltukNo: koltukNo,
+        KoltukSira: Number(dugme.dataset.koltukSira),
         SiraNo: Number(dugme.dataset.sira),
         SutunNo: Number(dugme.dataset.sutun),
-        KoltukTipi: dugme.dataset.tip
+        KoltukTipi: dugme.dataset.tip,
+        TarifeNo: state.varsayilanTarifeNo
       });
       dugme.classList.add('secili');
     }
@@ -441,34 +446,50 @@
     return state.tarifeler.find((t) => Number(t.TarifeNo) === Number(tarifeNo)) || null;
   }
 
+  function varsayilanTarifeAyarla() {
+    if (tarifeBul(state.varsayilanTarifeNo)) return;
+    const tam = state.tarifeler.find((t) => /tam/i.test(t.TarifeAdi));
+    state.varsayilanTarifeNo = tam ? tam.TarifeNo : (state.tarifeler[0] ? state.tarifeler[0].TarifeNo : null);
+    for (const k of state.seciliKoltuklar.values()) {
+      if (!tarifeBul(k.TarifeNo)) k.TarifeNo = state.varsayilanTarifeNo;
+    }
+  }
+
+  function seciliKoltukSirali() {
+    return Array.from(state.seciliKoltuklar.values()).sort((a, b) => a.SiraNo - b.SiraNo || a.SutunNo - b.SutunNo);
+  }
+
   function seciliGuncelle() {
-    const secili = Array.from(state.seciliKoltuklar.values()).sort((a, b) => a.SiraNo - b.SiraNo || a.SutunNo - b.SutunNo);
+    const secili = seciliKoltukSirali();
     $('#secili-adet').textContent = secili.length + ' koltuk';
     $('#secili-koltuklar').innerHTML = secili.length
-      ? secili.map((k) => `<span class="koltuk-cip">S${k.SiraNo}-K${k.SutunNo}<button type="button" data-kaldir="${k.KoltukNo}" title="Kaldır">✕</button></span>`).join('')
+      ? secili.map((k) => {
+          const tarife = tarifeBul(k.TarifeNo);
+          const secenekler = state.tarifeler.map((t) => `<option value="${t.TarifeNo}"${Number(t.TarifeNo) === Number(k.TarifeNo) ? ' selected' : ''}>${esc(t.TarifeAdi)}</option>`).join('');
+          return `<div class="koltuk-secim" data-koltuk="${k.KoltukNo}">
+            <span class="koltuk-etiket" title="Koltuk ${k.KoltukSira} (${esc(k.KoltukTipi)})"><b>${k.KoltukSira}</b><small>${esc(k.KoltukTipi)}</small></span>
+            <select class="girdi kucuk-girdi koltuk-tarife" data-koltuk-tarife="${k.KoltukNo}" aria-label="Koltuk ${k.KoltukSira} tarifesi">${secenekler}</select>
+            <span class="koltuk-fiyat">${para(tarife ? tarife.Fiyat : 0)}</span>
+            <button type="button" class="koltuk-kaldir" data-kaldir="${k.KoltukNo}" title="Kaldır" aria-label="Koltuk ${k.KoltukSira} seçimini kaldır">✕</button>
+          </div>`;
+        }).join('')
       : '<span class="soluk">Henüz koltuk seçilmedi.</span>';
+    toplamGuncelle();
+  }
 
-    const tarife = tarifeBul(state.seciliTarifeNo);
-    const toplam = tarife ? Number(tarife.Fiyat) * secili.length : 0;
+  function toplamGuncelle() {
+    const secili = seciliKoltukSirali();
+    const toplam = secili.reduce((acc, k) => {
+      const tarife = tarifeBul(k.TarifeNo);
+      return acc + (tarife ? Number(tarife.Fiyat) : 0);
+    }, 0);
     $('#toplam-tutar').textContent = para(toplam);
 
-    const hazir = secili.length > 0 && !!state.seciliMusteri && !!tarife &&
+    const tarifelerHazir = secili.length > 0 && secili.every((k) => !!tarifeBul(k.TarifeNo));
+    const hazir = tarifelerHazir && !!state.seciliMusteri &&
       state.harita && !state.harita.seans.Basladi && !state.satisEdiliyor;
     $('#satis-yap').disabled = !hazir;
     $('#satis-yap').textContent = state.satisEdiliyor ? 'İşleniyor…' : 'Bileti Satın Al';
-  }
-
-  function tarifeSecenekleriniCiz() {
-    const kap = $('#tarife-secenekleri');
-    if (!state.tarifeler.length) { kap.innerHTML = '<span class="soluk">Tarife bulunamadı.</span>'; return; }
-    if (!tarifeBul(state.seciliTarifeNo)) state.seciliTarifeNo = state.tarifeler[0].TarifeNo;
-    kap.innerHTML = state.tarifeler.map((t) => {
-      const secili = Number(t.TarifeNo) === Number(state.seciliTarifeNo);
-      return `<label class="tarife-secenek${secili ? ' secili' : ''}">
-        <input type="radio" name="tarife" value="${t.TarifeNo}" ${secili ? 'checked' : ''} />
-        <span>${esc(t.TarifeAdi)}</span><span>${para(t.Fiyat)}</span>
-      </label>`;
-    }).join('');
   }
 
   function musteriListesiniCiz() {
@@ -515,25 +536,25 @@
 
   async function satisYap() {
     if (state.satisEdiliyor) return;
-    if (!state.seciliSeansNo || state.seciliKoltuklar.size === 0 || !state.seciliMusteri || !state.seciliTarifeNo) {
+    const seciliKopya = seciliKoltukSirali();
+    if (!state.seciliSeansNo || seciliKopya.length === 0 || !state.seciliMusteri ||
+        seciliKopya.some((k) => !tarifeBul(k.TarifeNo))) {
       toast('Seans, koltuk, tarife ve müşteri seçimi zorunludur.', 'hata');
       return;
     }
-    const seciliKopya = Array.from(state.seciliKoltuklar.values()).sort((a, b) => a.SiraNo - b.SiraNo || a.SutunNo - b.SutunNo);
-    const koltuklar = seciliKopya.map((k) => k.KoltukNo);
+    const koltuklar = seciliKopya.map((k) => ({ koltukNo: k.KoltukNo, tarifeNo: k.TarifeNo }));
     const seansNo = state.seciliSeansNo;
     const filmAdi = state.harita && state.harita.seans ? state.harita.seans.FilmAdi : '';
 
     state.satisEdiliyor = true;
-    seciliGuncelle();
+    toplamGuncelle();
     let basarili = false;
     let cevap = null;
     try {
       cevap = await post('/api/biletler', {
         seansNo,
         koltuklar,
-        musteriNo: state.seciliMusteri.MusteriNo,
-        tarifeNo: state.seciliTarifeNo
+        musteriNo: state.seciliMusteri.MusteriNo
       });
       basarili = true;
     } catch (hata) {
@@ -550,7 +571,9 @@
         const biletler = cevap.biletler || [];
         const satirlar = biletler.map((b, i) => {
           const k = seciliKopya[i] || {};
-          return `<li>Bilet <b>#${b.BiletNo}</b> · Sıra ${k.SiraNo ?? '-'} / Koltuk ${k.SutunNo ?? '-'} · ${para(b.BirimFiyat)}</li>`;
+          const tarife = tarifeBul(k.TarifeNo);
+          const tarifeAdi = tarife ? ' · ' + esc(tarife.TarifeAdi) : '';
+          return `<li>Bilet <b>#${b.BiletNo}</b> · Koltuk ${k.KoltukSira ?? '-'}${tarifeAdi} · ${para(b.BirimFiyat)}</li>`;
         }).join('');
         const toplam = biletler.reduce((acc, b) => acc + Number(b.BirimFiyat || 0), 0);
         $('#satis-sonuc').classList.remove('gizli');
@@ -580,7 +603,7 @@
           <td>${esc(b.FilmAdi)}</td>
           <td>${esc(tarihSaat(b.BaslangicZamani))}<span class="alt-satir">Seans #${b.SeansNo || ''}</span></td>
           <td>${esc(b.SalonAdi)}</td>
-          <td>Sıra ${b.SiraNo} · Koltuk ${b.SutunNo}<span class="alt-satir">${esc(b.KoltukTipi)}</span></td>
+          <td>Koltuk ${b.KoltukSira ?? b.SutunNo}<span class="alt-satir">${esc(b.KoltukTipi)}</span></td>
           <td>${esc(b.Musteri)}<span class="alt-satir">${esc(b.Eposta)}</span></td>
           <td><span class="rozet">${esc(b.TarifeAdi)}</span></td>
           <td class="sag"><b>${para(b.BirimFiyat)}</b></td>
@@ -675,7 +698,7 @@
         const plan = Array.from(satirlar.entries()).sort((a, b) => a[0] - b[0]).map(([, liste]) => {
           const kolonlar = liste.sort((a, b) => a.SutunNo - b.SutunNo).map((k) => {
             const sinif = k.KoltukTipi === 'VIP' ? ' vip' : (k.KoltukTipi === 'Engelli' ? ' engelli' : '');
-            return `<span class="mini-kol${sinif}" title="Sıra ${k.SiraNo}, Koltuk ${k.SutunNo} (${esc(k.KoltukTipi)})"></span>`;
+            return `<span class="mini-kol${sinif}" title="Koltuk ${k.KoltukSira} (${esc(k.KoltukTipi)})"></span>`;
           }).join('');
           return `<div class="mini-satir">${kolonlar}</div>`;
         }).join('');
@@ -836,12 +859,19 @@
       if (koltukDugme) koltukDugme.classList.remove('secili');
       seciliGuncelle();
     });
-    $('#tarife-secenekleri').addEventListener('change', (e) => {
-      const secim = e.target.closest('input[name="tarife"]');
+    $('#secili-koltuklar').addEventListener('change', (e) => {
+      const secim = e.target.closest('select[data-koltuk-tarife]');
       if (!secim) return;
-      state.seciliTarifeNo = Number(secim.value);
-      $$('.tarife-secenek').forEach((l) => l.classList.toggle('secili', l.contains(secim)));
-      seciliGuncelle();
+      const no = Number(secim.dataset.koltukTarife);
+      const koltuk = state.seciliKoltuklar.get(no);
+      if (!koltuk) return;
+      koltuk.TarifeNo = Number(secim.value);
+      state.varsayilanTarifeNo = koltuk.TarifeNo;
+      const tarife = tarifeBul(koltuk.TarifeNo);
+      const satir = secim.closest('.koltuk-secim');
+      const fiyat = satir && satir.querySelector('.koltuk-fiyat');
+      if (fiyat) fiyat.textContent = para(tarife ? tarife.Fiyat : 0);
+      toplamGuncelle();
     });
     let aramaZaman = null;
     $('#musteri-arama').addEventListener('input', (e) => {

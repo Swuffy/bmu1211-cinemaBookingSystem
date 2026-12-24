@@ -185,6 +185,7 @@ function appOlustur() {
         .input('SeansNo', sql.Int, seansNo)
         .query(`
           SELECT k.KoltukNo, k.SiraNo, k.SutunNo, k.KoltukTipi,
+                 CAST(ROW_NUMBER() OVER (ORDER BY k.SiraNo, k.SutunNo) AS int) AS KoltukSira,
                  CASE WHEN b.BiletNo IS NULL THEN 0 ELSE 1 END AS Satildi
           FROM dbo.SEANS s
           INNER JOIN dbo.KOLTUK k ON k.SalonNo = s.SalonNo
@@ -265,7 +266,7 @@ function appOlustur() {
   });
 
   // -------------------------------------------------------------------------
-  // Biletler: listeleme, satis (tek islemde coklu koltuk), iptal
+  // Biletler: listeleme, satis (tek islemde coklu koltuk, koltuk basina tarife), iptal
   // -------------------------------------------------------------------------
   app.get('/api/biletler', async (req, res) => {
     try {
@@ -280,7 +281,7 @@ function appOlustur() {
           SELECT TOP (@Limit)
                  b.BiletNo, se.SeansNo, f.FilmAdi, sa.SalonAdi,
                  CONVERT(varchar(19), se.BaslangicZamani, 126) AS BaslangicZamani,
-                 k.SiraNo, k.SutunNo, k.KoltukTipi,
+                 k.SiraNo, k.SutunNo, k.KoltukTipi, k.KoltukSira,
                  m.MusteriNo, m.Ad + N' ' + m.Soyad AS Musteri, m.Eposta,
                  t.TarifeAdi, b.BirimFiyat,
                  CONVERT(varchar(19), b.SatisZamani, 126) AS SatisZamani,
@@ -289,7 +290,11 @@ function appOlustur() {
           INNER JOIN dbo.SEANS se ON se.SeansNo = b.SeansNo
           INNER JOIN dbo.FILM f ON f.FilmNo = se.FilmNo
           INNER JOIN dbo.SALON sa ON sa.SalonNo = se.SalonNo
-          INNER JOIN dbo.KOLTUK k ON k.KoltukNo = b.KoltukNo
+          INNER JOIN (
+            SELECT KoltukNo, SiraNo, SutunNo, KoltukTipi,
+                   CAST(ROW_NUMBER() OVER (PARTITION BY SalonNo ORDER BY SiraNo, SutunNo) AS int) AS KoltukSira
+            FROM dbo.KOLTUK
+          ) k ON k.KoltukNo = b.KoltukNo
           INNER JOIN dbo.MUSTERI m ON m.MusteriNo = b.MusteriNo
           INNER JOIN dbo.TARIFE t ON t.TarifeNo = b.TarifeNo
           WHERE @q = N''
@@ -310,12 +315,28 @@ function appOlustur() {
       const govde = req.body || {};
       const seansNo = tamSayi(govde.seansNo);
       const musteriNo = tamSayi(govde.musteriNo);
-      const tarifeNo = tamSayi(govde.tarifeNo);
-      const koltuklar = Array.isArray(govde.koltuklar)
-        ? [...new Set(govde.koltuklar.map(tamSayi).filter(Boolean))]
-        : [];
-      if (!seansNo || !musteriNo || !tarifeNo) {
-        return res.status(400).json({ hata: 'Seans, musteri ve tarife secimi zorunludur.' });
+      const ortakTarifeNo = tamSayi(govde.tarifeNo);
+      const hamListe = Array.isArray(govde.koltuklar) ? govde.koltuklar : [];
+      if (!seansNo || !musteriNo) {
+        return res.status(400).json({ hata: 'Seans ve musteri secimi zorunludur.' });
+      }
+
+      // Iki bicim desteklenir:
+      //   [{ koltukNo, tarifeNo }, ...]  (koltuk basina tarife)
+      //   [koltukNo, ...] + govde.tarifeNo (tum koltuklara tek tarife)
+      const gorulen = new Set();
+      const koltuklar = [];
+      for (const oge of hamListe) {
+        const nesne = oge !== null && typeof oge === 'object' ? oge : { koltukNo: oge, tarifeNo: ortakTarifeNo };
+        const koltukNo = tamSayi(nesne.koltukNo);
+        const tarifeNo = tamSayi(nesne.tarifeNo);
+        if (!koltukNo) continue;
+        if (!tarifeNo) {
+          return res.status(400).json({ hata: 'Her koltuk icin tarife secimi zorunludur.' });
+        }
+        if (gorulen.has(koltukNo)) continue;
+        gorulen.add(koltukNo);
+        koltuklar.push({ koltukNo, tarifeNo });
       }
       if (koltuklar.length === 0) {
         return res.status(400).json({ hata: 'En az bir koltuk secmelisiniz.' });
@@ -330,14 +351,16 @@ function appOlustur() {
 
       const biletler = [];
       try {
-        for (const koltukNo of koltuklar) {
+        for (const koltuk of koltuklar) {
           const rq = new sql.Request(islem);
           rq.input('SeansNo', sql.Int, seansNo);
-          rq.input('KoltukNo', sql.Int, koltukNo);
+          rq.input('KoltukNo', sql.Int, koltuk.koltukNo);
           rq.input('MusteriNo', sql.Int, musteriNo);
-          rq.input('TarifeNo', sql.SmallInt, tarifeNo);
+          rq.input('TarifeNo', sql.SmallInt, koltuk.tarifeNo);
           const sonuc = await rq.execute('dbo.usp_BiletSat');
-          if (sonuc.recordset && sonuc.recordset[0]) biletler.push(sonuc.recordset[0]);
+          if (sonuc.recordset && sonuc.recordset[0]) {
+            biletler.push({ ...sonuc.recordset[0], TarifeNo: koltuk.tarifeNo });
+          }
         }
         await islem.commit();
       } catch (hata) {
@@ -383,7 +406,8 @@ function appOlustur() {
         ORDER BY sa.SalonNo
       `);
       const koltuklar = await pool.request().query(`
-        SELECT SalonNo, KoltukNo, SiraNo, SutunNo, KoltukTipi
+        SELECT SalonNo, KoltukNo, SiraNo, SutunNo, KoltukTipi,
+               CAST(ROW_NUMBER() OVER (PARTITION BY SalonNo ORDER BY SiraNo, SutunNo) AS int) AS KoltukSira
         FROM dbo.KOLTUK
         ORDER BY SalonNo, SiraNo, SutunNo
       `);
