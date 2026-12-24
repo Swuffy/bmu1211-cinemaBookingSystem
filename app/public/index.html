@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'" />
+  <title>Sinema Bilet Sistemi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="ustbar">
+    <div class="marka">
+      <div class="marka-ikon" aria-hidden="true">🎬</div>
+      <div>
+        <div class="marka-ad">Sinema Bilet</div>
+        <div class="marka-alt">Bilgi, Seans ve Bilet Yönetim Sistemi</div>
+      </div>
+    </div>
+
+    <nav class="gezinti" aria-label="Sayfalar">
+      <button class="sekme aktif" data-sayfa="filmler">Filmler</button>
+      <button class="sekme" data-sayfa="seanslar">Seanslar</button>
+      <button class="sekme" data-sayfa="satis">Bilet Satışı</button>
+      <button class="sekme" data-sayfa="biletler">Biletler</button>
+      <button class="sekme" data-sayfa="raporlar">Raporlar</button>
+      <button class="sekme" data-sayfa="salonlar">Salonlar</button>
+    </nav>
+
+    <div class="ustbar-sag">
+      <button id="durum-noktasi" class="durum-noktasi bilinmiyor" title="Bağlantı durumu">
+        <span class="nokta"></span>
+        <span id="durum-metni">Bağlanıyor…</span>
+      </button>
+      <button id="ayarlar-ac" class="ikinci-dugme" title="Bağlantı ayarları">⚙ Ayarlar</button>
+    </div>
+  </header>
+
+  <div id="uyari-bandi" class="uyari-bandi gizli">
+    <span id="uyari-metni"></span>
+    <div class="uyari-eylemler">
+      <button id="uyari-kurulum" class="birincil-dugme kucuk gizli">Veritabanını Kur</button>
+      <button id="uyari-ayarlar" class="ikinci-dugme kucuk">Bağlantı Ayarları</button>
+    </div>
+  </div>
+
+  <main class="icerik">
+    <!-- ================================ FİLMLER ================================ -->
+    <section id="sayfa-filmler" class="sayfa aktif">
+      <div class="sayfa-basi">
+        <div>
+          <h1>Filmler</h1>
+          <p class="alt-baslik">Film, tür ve oyuncu bilgilerini keşfedin.</p>
+        </div>
+        <div class="araclar">
+          <input id="film-arama" class="girdi" type="search" placeholder="Film, yönetmen veya oyuncu ara…" />
+          <select id="tur-filtresi" class="girdi secim">
+            <option value="">Tüm türler</option>
+          </select>
+        </div>
+      </div>
+      <div id="film-grid" class="film-grid"></div>
+      <div id="film-bos" class="bos-durum gizli">Aranan ölçütlere uygun film bulunamadı.</div>
+    </section>
+
+    <!-- ================================ SEANSLAR =============================== -->
+    <section id="sayfa-seanslar" class="sayfa">
+      <div class="sayfa-basi">
+        <div>
+          <h1>Seans Programı</h1>
+          <p class="alt-baslik">Yaklaşan seansları film, salon ve tarihe göre inceleyin.</p>
+        </div>
+        <div class="araclar">
+          <select id="seans-film" class="girdi secim">
+            <option value="">Tüm filmler</option>
+          </select>
+          <select id="seans-tarih" class="girdi secim">
+            <option value="">Tüm tarihler</option>
+          </select>
+          <button id="seans-yenile" class="ikinci-dugme">↻ Yenile</button>
+        </div>
+      </div>
+      <div id="seans-liste" class="seans-liste"></div>
+    </section>
+
+    <!-- ============================== BİLET SATIŞI ============================= -->
+    <section id="sayfa-satis" class="sayfa">
+      <div class="sayfa-basi">
+        <div>
+          <h1>Bilet Satışı</h1>
+          <p class="alt-baslik">Seans ve koltuk seçin, tarifeyi belirleyip bileti satın alın.</p>
+        </div>
+        <div class="araclar">
+          <label class="etiket-ust" for="satis-seans">Seans seçimi</label>
+          <select id="satis-seans" class="girdi secim genis"></select>
+        </div>
+      </div>
+
+      <div class="satis-yerlesim">
+        <div class="satis-sol panel">
+          <div id="satis-seans-bilgi" class="seans-bilgi">
+            <div class="bos-durum">Bir seans seçiniz.</div>
+          </div>
+          <div id="koltuk-alani" class="koltuk-alani gizli">
+            <div class="perde"><span>PERDE</span></div>
+            <div id="koltuk-haritasi" class="koltuk-haritasi"></div>
+            <div class="lejant">
+              <span><i class="lejant-kutu normal"></i> Boş</span>
+              <span><i class="lejant-kutu secili"></i> Seçili</span>
+              <span><i class="lejant-kutu satildi"></i> Satılmış</span>
+              <span><i class="lejant-kutu vip"></i> VIP</span>
+              <span><i class="lejant-kutu engelli"></i> Engelli</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="satis-sag panel">
+          <h2 class="panel-baslik">Satış Paneli</h2>
+
+          <div class="panel-bolum">
+            <div class="bolum-basi">
+              <span>Seçilen Koltuklar</span>
+              <span id="secili-adet" class="rozet">0 koltuk</span>
+            </div>
+            <div id="secili-koltuklar" class="secili-koltuklar">
+              <span class="soluk">Henüz koltuk seçilmedi.</span>
+            </div>
+          </div>
+
+          <div class="panel-bolum">
+            <div class="bolum-basi"><span>Tarife</span></div>
+            <div id="tarife-secenekleri" class="tarife-secenekleri"></div>
+          </div>
+
+          <div class="panel-bolum">
+            <div class="bolum-basi">
+              <span>Müşteri</span>
+              <button id="yeni-musteri-ac" class="metin-dugme" type="button">+ Yeni müşteri</button>
+            </div>
+            <div id="secili-musteri" class="secili-musteri soluk">Müşteri seçilmedi.</div>
+            <input id="musteri-arama" class="girdi kucuk-girdi" type="search" placeholder="Ad, e-posta veya telefon ara…" />
+            <div id="musteri-liste" class="musteri-liste"></div>
+
+            <form id="yeni-musteri-form" class="yeni-musteri-form gizli" autocomplete="off">
+              <div class="form-satir iki">
+                <input id="ym-ad" class="girdi kucuk-girdi" placeholder="Ad" required minlength="2" />
+                <input id="ym-soyad" class="girdi kucuk-girdi" placeholder="Soyad" required minlength="2" />
+              </div>
+              <input id="ym-eposta" class="girdi kucuk-girdi" type="email" placeholder="E-posta (ornek@example.com)" required />
+              <input id="ym-telefon" class="girdi kucuk-girdi" placeholder="Telefon (05XXXXXXXXX)" required pattern="0[0-9]{10}" maxlength="11" />
+              <div class="form-butonlar">
+                <button type="submit" class="birincil-dugme kucuk">Müşteriyi Kaydet</button>
+                <button type="button" id="yeni-musteri-kapat" class="ikinci-dugme kucuk">Vazgeç</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="toplam-satir">
+            <span>Toplam</span>
+            <strong id="toplam-tutar">0,00 ₺</strong>
+          </div>
+
+          <button id="satis-yap" class="birincil-dugme tam" disabled>Bileti Satın Al</button>
+          <div id="satis-sonuc" class="satis-sonuc gizli"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================================= BİLETLER ============================== -->
+    <section id="sayfa-biletler" class="sayfa">
+      <div class="sayfa-basi">
+        <div>
+          <h1>Biletler</h1>
+          <p class="alt-baslik">Satılan biletleri arayın, inceleyin ve başlamamış seansların biletini iptal edin.</p>
+        </div>
+        <div class="araclar">
+          <input id="bilet-arama" class="girdi" type="search" placeholder="Müşteri, film veya bilet no ara…" />
+          <button id="bilet-yenile" class="ikinci-dugme">↻ Yenile</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="tablo-sarmal">
+          <table class="tablo" id="bilet-tablo">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Film</th>
+                <th>Seans</th>
+                <th>Salon</th>
+                <th>Koltuk</th>
+                <th>Müşteri</th>
+                <th>Tarife</th>
+                <th class="sag">Fiyat</th>
+                <th>Satış</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="bilet-bos" class="bos-durum gizli">Kayıt bulunamadı.</div>
+      </div>
+    </section>
+
+    <!-- ================================= RAPORLAR ============================== -->
+    <section id="sayfa-raporlar" class="sayfa">
+      <div class="sayfa-basi">
+        <div>
+          <h1>Raporlar</h1>
+          <p class="alt-baslik">Görünümler (VIEW) ve özet sorgulardan üretilen anlık raporlar.</p>
+        </div>
+        <div class="araclar">
+          <button id="rapor-yenile" class="ikinci-dugme">↻ Yenile</button>
+        </div>
+      </div>
+      <div id="rapor-kartlari" class="istatistik-grid"></div>
+      <div class="rapor-grid">
+        <div class="panel">
+          <h2 class="panel-baslik">Günlük Ciro <small>vw_GunlukCiro</small></h2>
+          <div class="tablo-sarmal">
+            <table class="tablo" id="rapor-gunluk">
+              <thead><tr><th>Tarih</th><th class="sag">Bilet</th><th class="sag">Müşteri</th><th class="sag">Ciro</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel">
+          <h2 class="panel-baslik">Tarife Dağılımı</h2>
+          <div class="tablo-sarmal">
+            <table class="tablo" id="rapor-tarife">
+              <thead><tr><th>Tarife</th><th class="sag">Bilet</th><th class="sag">Tutar</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel genis-panel">
+          <h2 class="panel-baslik">Film Bazında Hasılat</h2>
+          <div id="rapor-filmler" class="bar-liste"></div>
+        </div>
+        <div class="panel genis-panel">
+          <h2 class="panel-baslik">En Dolu Yaklaşan Seanslar <small>vw_SalonDoluluk</small></h2>
+          <div class="tablo-sarmal">
+            <table class="tablo" id="rapor-doluluk">
+              <thead><tr><th>Film</th><th>Salon</th><th>Seans</th><th class="sag">Kapasite</th><th class="sag">Satılan</th><th class="sag">Boş</th><th>Doluluk</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel genis-panel">
+          <h2 class="panel-baslik">Son Bilet Hareketleri <small>BILET_HAREKET (denetim)</small></h2>
+          <div class="tablo-sarmal">
+            <table class="tablo" id="rapor-hareketler">
+              <thead><tr><th>Hareket</th><th>Bilet</th><th>Seans</th><th>İşlem</th><th class="sag">Tutar</th><th>Zaman</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================= SALONLAR ============================== -->
+    <section id="sayfa-salonlar" class="sayfa">
+      <div class="sayfa-basi">
+        <div>
+          <h1>Salonlar</h1>
+          <p class="alt-baslik">Salon kapasiteleri KOLTUK tablosundaki koltuk sayısından hesaplanır.</p>
+        </div>
+      </div>
+      <div id="salon-grid" class="salon-grid"></div>
+    </section>
+  </main>
+
+  <!-- ============================== AYARLAR MODALI ============================= -->
+  <div id="ayarlar-modal" class="modal-ortu gizli" role="dialog" aria-modal="true" aria-labelledby="ayarlar-baslik">
+    <div class="modal">
+      <div class="modal-basi">
+        <h2 id="ayarlar-baslik">Bağlantı Ayarları</h2>
+        <button id="ayarlar-kapat" class="kapat-dugme" aria-label="Kapat">✕</button>
+      </div>
+      <form id="ayarlar-form" class="modal-govde" autocomplete="off">
+        <div class="form-alan">
+          <label for="ay-server">Sunucu</label>
+          <input id="ay-server" class="girdi" placeholder="(localdb)\MSSQLLocalDB veya localhost\SQLEXPRESS" required />
+          <small>Windows kimlik doğrulamasında <code>(localdb)\MSSQLLocalDB</code>, <code>localhost</code> veya <code>.\SQLEXPRESS</code> gibi sunucu adı yazın.</small>
+        </div>
+        <div class="form-alan">
+          <label for="ay-database">Veritabanı</label>
+          <input id="ay-database" class="girdi" value="SinemaDB" required />
+        </div>
+        <div class="form-alan">
+          <label for="ay-driver">ODBC Sürücüsü</label>
+          <select id="ay-driver" class="girdi secim">
+            <option value="ODBC Driver 18 for SQL Server">ODBC Driver 18 for SQL Server</option>
+            <option value="ODBC Driver 17 for SQL Server">ODBC Driver 17 for SQL Server</option>
+            <option value="ODBC Driver 13 for SQL Server">ODBC Driver 13 for SQL Server</option>
+            <option value="SQL Server">SQL Server (eski sürücü)</option>
+          </select>
+        </div>
+        <div class="form-alan">
+          <label>Kimlik Doğrulama</label>
+          <div class="radyo-satir">
+            <label class="radyo"><input type="radio" name="ay-auth" value="windows" checked /> Windows Kimlik Doğrulaması</label>
+            <label class="radyo"><input type="radio" name="ay-auth" value="sql" /> SQL Server Kullanıcısı</label>
+          </div>
+        </div>
+        <div id="ay-sql-alanlari" class="gizli">
+          <div class="form-satir iki">
+            <div class="form-alan">
+              <label for="ay-user">Kullanıcı Adı</label>
+              <input id="ay-user" class="girdi" autocomplete="username" />
+            </div>
+            <div class="form-alan">
+              <label for="ay-password">Parola</label>
+              <input id="ay-password" class="girdi" type="password" autocomplete="current-password" />
+            </div>
+          </div>
+        </div>
+        <label class="radyo"><input id="ay-encrypt" type="checkbox" /> Şifreli bağlantı (Encrypt) kullan</label>
+        <div id="ayarlar-mesaj" class="form-mesaj gizli"></div>
+        <div class="modal-butonlar">
+          <button type="button" id="ayarlar-iptal" class="ikinci-dugme">Vazgeç</button>
+          <button type="submit" id="ayarlar-kaydet" class="birincil-dugme">Kaydet ve Bağlan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastlar" class="toastlar" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
