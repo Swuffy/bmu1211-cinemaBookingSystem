@@ -1,0 +1,1129 @@
+{
+  "tablolar": [
+    {
+      "Tablo": "BILET",
+      "KolonSayisi": 7
+    },
+    {
+      "Tablo": "BILET_HAREKET",
+      "KolonSayisi": 9
+    },
+    {
+      "Tablo": "FILM",
+      "KolonSayisi": 8
+    },
+    {
+      "Tablo": "FILM_OYUNCU",
+      "KolonSayisi": 3
+    },
+    {
+      "Tablo": "FILM_TUR",
+      "KolonSayisi": 2
+    },
+    {
+      "Tablo": "KOLTUK",
+      "KolonSayisi": 5
+    },
+    {
+      "Tablo": "MUSTERI",
+      "KolonSayisi": 6
+    },
+    {
+      "Tablo": "OYUNCU",
+      "KolonSayisi": 5
+    },
+    {
+      "Tablo": "SALON",
+      "KolonSayisi": 3
+    },
+    {
+      "Tablo": "SEANS",
+      "KolonSayisi": 4
+    },
+    {
+      "Tablo": "TARIFE",
+      "KolonSayisi": 3
+    },
+    {
+      "Tablo": "TUR",
+      "KolonSayisi": 2
+    }
+  ],
+  "kolonlar": [
+    {
+      "Tablo": "BILET",
+      "Sira": 1,
+      "Kolon": "BiletNo",
+      "Tip": "int",
+      "Uzunluk": 4,
+      "Hassasiyet": 10,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": true,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "BILET",
+      "Sira": 2,
+      "Kolon": "SeansNo",
+      "Tip": "int",
+      "Uzunluk": 4,
+      "Hassasiyet": 10,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "BILET",
+      "Sira": 3,
+      "Kolon": "KoltukNo",
+      "Tip": "int",
+      "Uzunluk": 4,
+      "Hassasiyet": 10,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "BILET",
+      "Sira": 4,
+      "Kolon": "MusteriNo",
+      "Tip": "int",
+      "Uzunluk": 4,
+      "Hassasiyet": 10,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "BILET",
+      "Sira": 5,
+      "Kolon": "TarifeNo",
+      "Tip": "smallint",
+      "Uzunluk": 2,
+      "Hassasiyet": 5,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "BILET",
+      "Sira": 6,
+      "Kolon": "BirimFiyat",
+      "Tip": "decimal",
+      "Uzunluk": 9,
+      "Hassasiyet": 10,
+      "Ondalik": 2,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "BILET",
+      "Sira": 7,
+      "Kolon": "SatisZamani",
+      "Tip": "datetime2",
+      "Uzunluk": 6,
+      "Hassasiyet": 19,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": "(sysdatetime())"
+    },
+    {
+      "Tablo": "BILET_HAREKET",
+      "Sira": 1,
+      "Kolon": "HareketNo",
+      "Tip": "int",
+      "Uzunluk": 4,
+      "Hassasiyet": 10,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": true,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "BILET_HAREKET",
+      "Sira": 2,
+      "Kolon": "BiletNo",
+      "Tip": "int",
+      "Uzunluk": 4,
+      "Hassasiyet": 10,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "BILET_HAREKET",
+      "Sira": 3,
+      "Kolon": "SeansNo",
+      "Tip": "int",
+      "Uzunluk": 4,
+      "Hassasiyet": 10,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "BILET_HAREKET",
+      "Sira": 4,
+      "Kolon": "KoltukNo",
+      "Tip": "int",
+      "Uzunluk": 4,
+      "Hassasiyet": 10,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "BILET_HAREKET",
+      "Sira": 5,
+      "Kolon": "MusteriNo",
+      "Tip": "int",
+      "Uzunluk": 4,
+      "Hassasiyet": 10,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "BILET_HAREKET",
+      "Sira": 6,
+      "Kolon": "TarifeNo",
+      "Tip": "smallint",
+      "Uzunluk": 2,
+      "Hassasiyet": 5,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "BILET_HAREKET",
+      "Sira": 7,
+      "Kolon": "BirimFiyat",
+      "Tip": "decimal",
+      "Uzunluk": 9,
+      "Hassasiyet": 10,
+      "Ondalik": 2,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "BILET_HAREKET",
+      "Sira": 8,
+      "Kolon": "IslemTuru",
+      "Tip": "nvarchar",
+      "Uzunluk": 20,
+      "Hassasiyet": 0,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "BILET_HAREKET",
+      "Sira": 9,
+      "Kolon": "IslemZamani",
+      "Tip": "datetime2",
+      "Uzunluk": 6,
+      "Hassasiyet": 19,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": "(sysdatetime())"
+    },
+    {
+      "Tablo": "FILM",
+      "Sira": 1,
+      "Kolon": "FilmNo",
+      "Tip": "int",
+      "Uzunluk": 4,
+      "Hassasiyet": 10,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": true,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "FILM",
+      "Sira": 2,
+      "Kolon": "FilmAdi",
+      "Tip": "nvarchar",
+      "Uzunluk": 240,
+      "Hassasiyet": 0,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "FILM",
+      "Sira": 3,
+      "Kolon": "SureDk",
+      "Tip": "smallint",
+      "Uzunluk": 2,
+      "Hassasiyet": 5,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "FILM",
+      "Sira": 4,
+      "Kolon": "VizyonTarihi",
+      "Tip": "date",
+      "Uzunluk": 3,
+      "Hassasiyet": 10,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "FILM",
+      "Sira": 5,
+      "Kolon": "YasSiniri",
+      "Tip": "tinyint",
+      "Uzunluk": 1,
+      "Hassasiyet": 3,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "FILM",
+      "Sira": 6,
+      "Kolon": "Dil",
+      "Tip": "nvarchar",
+      "Uzunluk": 40,
+      "Hassasiyet": 0,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": "(N'Türkçe')"
+    },
+    {
+      "Tablo": "FILM",
+      "Sira": 7,
+      "Kolon": "Yonetmen",
+      "Tip": "nvarchar",
+      "Uzunluk": 160,
+      "Hassasiyet": 0,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "FILM",
+      "Sira": 8,
+      "Kolon": "Ozet",
+      "Tip": "nvarchar",
+      "Uzunluk": 1000,
+      "Hassasiyet": 0,
+      "Ondalik": 0,
+      "NullOlabilir": true,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "FILM_OYUNCU",
+      "Sira": 1,
+      "Kolon": "FilmNo",
+      "Tip": "int",
+      "Uzunluk": 4,
+      "Hassasiyet": 10,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "FILM_OYUNCU",
+      "Sira": 2,
+      "Kolon": "OyuncuNo",
+      "Tip": "int",
+      "Uzunluk": 4,
+      "Hassasiyet": 10,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "FILM_OYUNCU",
+      "Sira": 3,
+      "Kolon": "RolAdi",
+      "Tip": "nvarchar",
+      "Uzunluk": 120,
+      "Hassasiyet": 0,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "FILM_TUR",
+      "Sira": 1,
+      "Kolon": "FilmNo",
+      "Tip": "int",
+      "Uzunluk": 4,
+      "Hassasiyet": 10,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "FILM_TUR",
+      "Sira": 2,
+      "Kolon": "TurNo",
+      "Tip": "smallint",
+      "Uzunluk": 2,
+      "Hassasiyet": 5,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "KOLTUK",
+      "Sira": 1,
+      "Kolon": "KoltukNo",
+      "Tip": "int",
+      "Uzunluk": 4,
+      "Hassasiyet": 10,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": true,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "KOLTUK",
+      "Sira": 2,
+      "Kolon": "SalonNo",
+      "Tip": "smallint",
+      "Uzunluk": 2,
+      "Hassasiyet": 5,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "KOLTUK",
+      "Sira": 3,
+      "Kolon": "SiraNo",
+      "Tip": "tinyint",
+      "Uzunluk": 1,
+      "Hassasiyet": 3,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "KOLTUK",
+      "Sira": 4,
+      "Kolon": "SutunNo",
+      "Tip": "tinyint",
+      "Uzunluk": 1,
+      "Hassasiyet": 3,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "KOLTUK",
+      "Sira": 5,
+      "Kolon": "KoltukTipi",
+      "Tip": "nvarchar",
+      "Uzunluk": 20,
+      "Hassasiyet": 0,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": "(N'Normal')"
+    },
+    {
+      "Tablo": "MUSTERI",
+      "Sira": 1,
+      "Kolon": "MusteriNo",
+      "Tip": "int",
+      "Uzunluk": 4,
+      "Hassasiyet": 10,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": true,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "MUSTERI",
+      "Sira": 2,
+      "Kolon": "Ad",
+      "Tip": "nvarchar",
+      "Uzunluk": 80,
+      "Hassasiyet": 0,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "MUSTERI",
+      "Sira": 3,
+      "Kolon": "Soyad",
+      "Tip": "nvarchar",
+      "Uzunluk": 80,
+      "Hassasiyet": 0,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "MUSTERI",
+      "Sira": 4,
+      "Kolon": "Eposta",
+      "Tip": "nvarchar",
+      "Uzunluk": 240,
+      "Hassasiyet": 0,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "MUSTERI",
+      "Sira": 5,
+      "Kolon": "Telefon",
+      "Tip": "char",
+      "Uzunluk": 11,
+      "Hassasiyet": 0,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "MUSTERI",
+      "Sira": 6,
+      "Kolon": "KayitTarihi",
+      "Tip": "datetime2",
+      "Uzunluk": 6,
+      "Hassasiyet": 19,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": "(sysdatetime())"
+    },
+    {
+      "Tablo": "OYUNCU",
+      "Sira": 1,
+      "Kolon": "OyuncuNo",
+      "Tip": "int",
+      "Uzunluk": 4,
+      "Hassasiyet": 10,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": true,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "OYUNCU",
+      "Sira": 2,
+      "Kolon": "Ad",
+      "Tip": "nvarchar",
+      "Uzunluk": 80,
+      "Hassasiyet": 0,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "OYUNCU",
+      "Sira": 3,
+      "Kolon": "Soyad",
+      "Tip": "nvarchar",
+      "Uzunluk": 80,
+      "Hassasiyet": 0,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "OYUNCU",
+      "Sira": 4,
+      "Kolon": "DogumTarihi",
+      "Tip": "date",
+      "Uzunluk": 3,
+      "Hassasiyet": 10,
+      "Ondalik": 0,
+      "NullOlabilir": true,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "OYUNCU",
+      "Sira": 5,
+      "Kolon": "Uyruk",
+      "Tip": "nvarchar",
+      "Uzunluk": 60,
+      "Hassasiyet": 0,
+      "Ondalik": 0,
+      "NullOlabilir": true,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "SALON",
+      "Sira": 1,
+      "Kolon": "SalonNo",
+      "Tip": "smallint",
+      "Uzunluk": 2,
+      "Hassasiyet": 5,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": true,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "SALON",
+      "Sira": 2,
+      "Kolon": "SalonAdi",
+      "Tip": "nvarchar",
+      "Uzunluk": 80,
+      "Hassasiyet": 0,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "SALON",
+      "Sira": 3,
+      "Kolon": "SalonTipi",
+      "Tip": "nvarchar",
+      "Uzunluk": 40,
+      "Hassasiyet": 0,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": "(N'Standart')"
+    },
+    {
+      "Tablo": "SEANS",
+      "Sira": 1,
+      "Kolon": "SeansNo",
+      "Tip": "int",
+      "Uzunluk": 4,
+      "Hassasiyet": 10,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": true,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "SEANS",
+      "Sira": 2,
+      "Kolon": "FilmNo",
+      "Tip": "int",
+      "Uzunluk": 4,
+      "Hassasiyet": 10,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "SEANS",
+      "Sira": 3,
+      "Kolon": "SalonNo",
+      "Tip": "smallint",
+      "Uzunluk": 2,
+      "Hassasiyet": 5,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "SEANS",
+      "Sira": 4,
+      "Kolon": "BaslangicZamani",
+      "Tip": "datetime2",
+      "Uzunluk": 6,
+      "Hassasiyet": 19,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "TARIFE",
+      "Sira": 1,
+      "Kolon": "TarifeNo",
+      "Tip": "smallint",
+      "Uzunluk": 2,
+      "Hassasiyet": 5,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": true,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "TARIFE",
+      "Sira": 2,
+      "Kolon": "TarifeAdi",
+      "Tip": "nvarchar",
+      "Uzunluk": 60,
+      "Hassasiyet": 0,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "TARIFE",
+      "Sira": 3,
+      "Kolon": "Fiyat",
+      "Tip": "decimal",
+      "Uzunluk": 9,
+      "Hassasiyet": 10,
+      "Ondalik": 2,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "TUR",
+      "Sira": 1,
+      "Kolon": "TurNo",
+      "Tip": "smallint",
+      "Uzunluk": 2,
+      "Hassasiyet": 5,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": true,
+      "Varsayilan": null
+    },
+    {
+      "Tablo": "TUR",
+      "Sira": 2,
+      "Kolon": "TurAdi",
+      "Tip": "nvarchar",
+      "Uzunluk": 60,
+      "Hassasiyet": 0,
+      "Ondalik": 0,
+      "NullOlabilir": false,
+      "Kimlik": false,
+      "Varsayilan": null
+    }
+  ],
+  "kisitlar": [
+    {
+      "Tablo": "BILET",
+      "Kisit": "PK_BILET",
+      "Tip": "PK",
+      "Kolonlar": "BiletNo"
+    },
+    {
+      "Tablo": "BILET",
+      "Kisit": "UQ_BILET_Seans_Koltuk",
+      "Tip": "UQ",
+      "Kolonlar": "SeansNo, KoltukNo"
+    },
+    {
+      "Tablo": "BILET_HAREKET",
+      "Kisit": "PK_BILET_HAREKET",
+      "Tip": "PK",
+      "Kolonlar": "HareketNo"
+    },
+    {
+      "Tablo": "FILM",
+      "Kisit": "PK_FILM",
+      "Tip": "PK",
+      "Kolonlar": "FilmNo"
+    },
+    {
+      "Tablo": "FILM",
+      "Kisit": "UQ_FILM_FilmAdi",
+      "Tip": "UQ",
+      "Kolonlar": "FilmAdi"
+    },
+    {
+      "Tablo": "FILM_OYUNCU",
+      "Kisit": "PK_FILM_OYUNCU",
+      "Tip": "PK",
+      "Kolonlar": "FilmNo, OyuncuNo"
+    },
+    {
+      "Tablo": "FILM_TUR",
+      "Kisit": "PK_FILM_TUR",
+      "Tip": "PK",
+      "Kolonlar": "FilmNo, TurNo"
+    },
+    {
+      "Tablo": "KOLTUK",
+      "Kisit": "PK_KOLTUK",
+      "Tip": "PK",
+      "Kolonlar": "KoltukNo"
+    },
+    {
+      "Tablo": "KOLTUK",
+      "Kisit": "UQ_KOLTUK_Konum",
+      "Tip": "UQ",
+      "Kolonlar": "SalonNo, SiraNo, SutunNo"
+    },
+    {
+      "Tablo": "MUSTERI",
+      "Kisit": "PK_MUSTERI",
+      "Tip": "PK",
+      "Kolonlar": "MusteriNo"
+    },
+    {
+      "Tablo": "MUSTERI",
+      "Kisit": "UQ_MUSTERI_Eposta",
+      "Tip": "UQ",
+      "Kolonlar": "Eposta"
+    },
+    {
+      "Tablo": "OYUNCU",
+      "Kisit": "PK_OYUNCU",
+      "Tip": "PK",
+      "Kolonlar": "OyuncuNo"
+    },
+    {
+      "Tablo": "SALON",
+      "Kisit": "PK_SALON",
+      "Tip": "PK",
+      "Kolonlar": "SalonNo"
+    },
+    {
+      "Tablo": "SALON",
+      "Kisit": "UQ_SALON_SalonAdi",
+      "Tip": "UQ",
+      "Kolonlar": "SalonAdi"
+    },
+    {
+      "Tablo": "SEANS",
+      "Kisit": "PK_SEANS",
+      "Tip": "PK",
+      "Kolonlar": "SeansNo"
+    },
+    {
+      "Tablo": "SEANS",
+      "Kisit": "UQ_SEANS_Salon_Baslangic",
+      "Tip": "UQ",
+      "Kolonlar": "SalonNo, BaslangicZamani"
+    },
+    {
+      "Tablo": "TARIFE",
+      "Kisit": "PK_TARIFE",
+      "Tip": "PK",
+      "Kolonlar": "TarifeNo"
+    },
+    {
+      "Tablo": "TARIFE",
+      "Kisit": "UQ_TARIFE_TarifeAdi",
+      "Tip": "UQ",
+      "Kolonlar": "TarifeAdi"
+    },
+    {
+      "Tablo": "TUR",
+      "Kisit": "PK_TUR",
+      "Tip": "PK",
+      "Kolonlar": "TurNo"
+    },
+    {
+      "Tablo": "TUR",
+      "Kisit": "UQ_TUR_TurAdi",
+      "Tip": "UQ",
+      "Kolonlar": "TurAdi"
+    }
+  ],
+  "fkler": [
+    {
+      "FK": "FK_BILET_KOLTUK",
+      "UstTablo": "BILET",
+      "Kolonlar": "KoltukNo",
+      "HedefTablo": "KOLTUK",
+      "SilmeKurali": "NO_ACTION"
+    },
+    {
+      "FK": "FK_BILET_MUSTERI",
+      "UstTablo": "BILET",
+      "Kolonlar": "MusteriNo",
+      "HedefTablo": "MUSTERI",
+      "SilmeKurali": "NO_ACTION"
+    },
+    {
+      "FK": "FK_BILET_SEANS",
+      "UstTablo": "BILET",
+      "Kolonlar": "SeansNo",
+      "HedefTablo": "SEANS",
+      "SilmeKurali": "NO_ACTION"
+    },
+    {
+      "FK": "FK_BILET_TARIFE",
+      "UstTablo": "BILET",
+      "Kolonlar": "TarifeNo",
+      "HedefTablo": "TARIFE",
+      "SilmeKurali": "NO_ACTION"
+    },
+    {
+      "FK": "FK_FILM_OYUNCU_FILM",
+      "UstTablo": "FILM_OYUNCU",
+      "Kolonlar": "FilmNo",
+      "HedefTablo": "FILM",
+      "SilmeKurali": "CASCADE"
+    },
+    {
+      "FK": "FK_FILM_OYUNCU_OYUNCU",
+      "UstTablo": "FILM_OYUNCU",
+      "Kolonlar": "OyuncuNo",
+      "HedefTablo": "OYUNCU",
+      "SilmeKurali": "NO_ACTION"
+    },
+    {
+      "FK": "FK_FILM_TUR_FILM",
+      "UstTablo": "FILM_TUR",
+      "Kolonlar": "FilmNo",
+      "HedefTablo": "FILM",
+      "SilmeKurali": "CASCADE"
+    },
+    {
+      "FK": "FK_FILM_TUR_TUR",
+      "UstTablo": "FILM_TUR",
+      "Kolonlar": "TurNo",
+      "HedefTablo": "TUR",
+      "SilmeKurali": "NO_ACTION"
+    },
+    {
+      "FK": "FK_KOLTUK_SALON",
+      "UstTablo": "KOLTUK",
+      "Kolonlar": "SalonNo",
+      "HedefTablo": "SALON",
+      "SilmeKurali": "CASCADE"
+    },
+    {
+      "FK": "FK_SEANS_FILM",
+      "UstTablo": "SEANS",
+      "Kolonlar": "FilmNo",
+      "HedefTablo": "FILM",
+      "SilmeKurali": "NO_ACTION"
+    },
+    {
+      "FK": "FK_SEANS_SALON",
+      "UstTablo": "SEANS",
+      "Kolonlar": "SalonNo",
+      "HedefTablo": "SALON",
+      "SilmeKurali": "NO_ACTION"
+    }
+  ],
+  "checkler": [
+    {
+      "Tablo": "BILET",
+      "Kisit": "CK_BILET_BirimFiyat",
+      "Tanim": "([BirimFiyat]>(0))"
+    },
+    {
+      "Tablo": "BILET_HAREKET",
+      "Kisit": "CK_BILET_HAREKET_Tur",
+      "Tanim": "([IslemTuru]=N'IPTAL' OR [IslemTuru]=N'GUNCELLE' OR [IslemTuru]=N'SATIS')"
+    },
+    {
+      "Tablo": "FILM",
+      "Kisit": "CK_FILM_Sure",
+      "Tanim": "([SureDk]>=(1) AND [SureDk]<=(300))"
+    },
+    {
+      "Tablo": "FILM",
+      "Kisit": "CK_FILM_Vizyon",
+      "Tanim": "([VizyonTarihi]>='1950-01-01')"
+    },
+    {
+      "Tablo": "FILM",
+      "Kisit": "CK_FILM_YasSiniri",
+      "Tanim": "([YasSiniri]=(18) OR [YasSiniri]=(15) OR [YasSiniri]=(12) OR [YasSiniri]=(6) OR [YasSiniri]=(0))"
+    },
+    {
+      "Tablo": "KOLTUK",
+      "Kisit": "CK_KOLTUK_KoltukTipi",
+      "Tanim": "([KoltukTipi]=N'Engelli' OR [KoltukTipi]=N'VIP' OR [KoltukTipi]=N'Normal')"
+    },
+    {
+      "Tablo": "KOLTUK",
+      "Kisit": "CK_KOLTUK_Konum",
+      "Tanim": "([SiraNo]>=(1) AND [SutunNo]>=(1))"
+    },
+    {
+      "Tablo": "MUSTERI",
+      "Kisit": "CK_MUSTERI_Telefon",
+      "Tanim": "([Telefon] like '0[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]')"
+    },
+    {
+      "Tablo": "OYUNCU",
+      "Kisit": "CK_OYUNCU_DogumTarihi",
+      "Tanim": "([DogumTarihi] IS NULL OR [DogumTarihi]>='1900-01-01' AND [DogumTarihi]<='2026-12-31')"
+    },
+    {
+      "Tablo": "SALON",
+      "Kisit": "CK_SALON_SalonTipi",
+      "Tanim": "([SalonTipi]=N'VIP' OR [SalonTipi]=N'IMAX' OR [SalonTipi]=N'3D' OR [SalonTipi]=N'Standart')"
+    },
+    {
+      "Tablo": "TARIFE",
+      "Kisit": "CK_TARIFE_Fiyat",
+      "Tanim": "([Fiyat]>(0) AND [Fiyat]<=(1000))"
+    }
+  ],
+  "nesneler": [
+    {
+      "Tur": "SQL_INLINE_TABLE_VALUED_FUNCTION",
+      "Ad": "fn_SeansBosKoltuklar"
+    },
+    {
+      "Tur": "SQL_SCALAR_FUNCTION",
+      "Ad": "fn_SeansBitisZamani"
+    },
+    {
+      "Tur": "SQL_STORED_PROCEDURE",
+      "Ad": "usp_BiletIptal"
+    },
+    {
+      "Tur": "SQL_STORED_PROCEDURE",
+      "Ad": "usp_BiletSat"
+    },
+    {
+      "Tur": "SQL_STORED_PROCEDURE",
+      "Ad": "usp_MusteriBiletleri"
+    },
+    {
+      "Tur": "SQL_STORED_PROCEDURE",
+      "Ad": "usp_MusteriEkle"
+    },
+    {
+      "Tur": "SQL_STORED_PROCEDURE",
+      "Ad": "usp_SeansEkle"
+    },
+    {
+      "Tur": "SQL_TRIGGER",
+      "Ad": "TR_BILET_HareketKaydi"
+    },
+    {
+      "Tur": "SQL_TRIGGER",
+      "Ad": "TR_BILET_KuralKontrol"
+    },
+    {
+      "Tur": "SQL_TRIGGER",
+      "Ad": "TR_SEANS_Cakisma"
+    },
+    {
+      "Tur": "USER_TABLE",
+      "Ad": "BILET"
+    },
+    {
+      "Tur": "USER_TABLE",
+      "Ad": "BILET_HAREKET"
+    },
+    {
+      "Tur": "USER_TABLE",
+      "Ad": "FILM"
+    },
+    {
+      "Tur": "USER_TABLE",
+      "Ad": "FILM_OYUNCU"
+    },
+    {
+      "Tur": "USER_TABLE",
+      "Ad": "FILM_TUR"
+    },
+    {
+      "Tur": "USER_TABLE",
+      "Ad": "KOLTUK"
+    },
+    {
+      "Tur": "USER_TABLE",
+      "Ad": "MUSTERI"
+    },
+    {
+      "Tur": "USER_TABLE",
+      "Ad": "OYUNCU"
+    },
+    {
+      "Tur": "USER_TABLE",
+      "Ad": "SALON"
+    },
+    {
+      "Tur": "USER_TABLE",
+      "Ad": "SEANS"
+    },
+    {
+      "Tur": "USER_TABLE",
+      "Ad": "TARIFE"
+    },
+    {
+      "Tur": "USER_TABLE",
+      "Ad": "TUR"
+    },
+    {
+      "Tur": "VIEW",
+      "Ad": "vw_FilmKadrosu"
+    },
+    {
+      "Tur": "VIEW",
+      "Ad": "vw_FilmOzet"
+    },
+    {
+      "Tur": "VIEW",
+      "Ad": "vw_GunlukCiro"
+    },
+    {
+      "Tur": "VIEW",
+      "Ad": "vw_SalonDoluluk"
+    },
+    {
+      "Tur": "VIEW",
+      "Ad": "vw_SeansProgrami"
+    }
+  ],
+  "satirSayilari": {
+    "BILET": 104,
+    "BILET_HAREKET": 119,
+    "FILM": 12,
+    "FILM_OYUNCU": 40,
+    "FILM_TUR": 24,
+    "KOLTUK": 204,
+    "MUSTERI": 16,
+    "OYUNCU": 14,
+    "SALON": 5,
+    "SEANS": 41,
+    "TARIFE": 5,
+    "TUR": 8
+  },
+  "ozet": {
+    "FilmSayisi": 12,
+    "SalonSayisi": 5,
+    "KoltukSayisi": 204,
+    "SeansSayisi": 41,
+    "MusteriSayisi": 16,
+    "BiletSayisi": 104,
+    "ToplamCiro": 15500
+  }
+}

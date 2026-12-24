@@ -1,0 +1,1518 @@
+[
+  {
+    "no": "S1",
+    "baslik": "Yaklasan seans programi (film adi, salon, baslangic ve bitis zamani)",
+    "sql": "SELECT s.SeansNo,\n       f.FilmAdi,\n       sa.SalonAdi,\n       s.BaslangicZamani,\n       DATEADD(MINUTE, f.SureDk, s.BaslangicZamani) AS BitisZamani,\n       f.YasSiniri\nFROM dbo.SEANS AS s\nINNER JOIN dbo.FILM  AS f  ON f.FilmNo = s.FilmNo\nINNER JOIN dbo.SALON AS sa ON sa.SalonNo = s.SalonNo\nWHERE s.BaslangicZamani >= SYSDATETIME()\nORDER BY s.BaslangicZamani;",
+    "kolonlar": [
+      "SeansNo",
+      "FilmAdi",
+      "SalonAdi",
+      "BaslangicZamani",
+      "BitisZamani",
+      "YasSiniri"
+    ],
+    "satirlar": [
+      {
+        "SeansNo": 1,
+        "FilmAdi": "Kayıp Şehrin Işıkları",
+        "SalonAdi": "Salon 1",
+        "BaslangicZamani": "2026-12-25T11:00:00.000Z",
+        "BitisZamani": "2026-12-25T12:58:00.000Z",
+        "YasSiniri": 12
+      },
+      {
+        "SeansNo": 12,
+        "FilmAdi": "Kar Tanesi",
+        "SalonAdi": "Salon 4 (3D)",
+        "BaslangicZamani": "2026-12-25T11:00:00.000Z",
+        "BitisZamani": "2026-12-25T12:45:00.000Z",
+        "YasSiniri": 0
+      },
+      {
+        "SeansNo": 5,
+        "FilmAdi": "Rüzgarın İzinde",
+        "SalonAdi": "Salon 2",
+        "BaslangicZamani": "2026-12-25T11:30:00.000Z",
+        "BitisZamani": "2026-12-25T13:02:00.000Z",
+        "YasSiniri": 0
+      },
+      {
+        "SeansNo": 16,
+        "FilmAdi": "Zamanın Kapıları",
+        "SalonAdi": "Salon 5 (IMAX)",
+        "BaslangicZamani": "2026-12-25T12:00:00.000Z",
+        "BitisZamani": "2026-12-25T14:14:00.000Z",
+        "YasSiniri": 12
+      },
+      {
+        "SeansNo": 9,
+        "FilmAdi": "Yedi Tepeler",
+        "SalonAdi": "Salon 3 (VIP)",
+        "BaslangicZamani": "2026-12-25T13:00:00.000Z",
+        "BitisZamani": "2026-12-25T15:05:00.000Z",
+        "YasSiniri": 12
+      },
+      {
+        "SeansNo": 13,
+        "FilmAdi": "Rüzgarın İzinde",
+        "SalonAdi": "Salon 4 (3D)",
+        "BaslangicZamani": "2026-12-25T13:30:00.000Z",
+        "BitisZamani": "2026-12-25T15:02:00.000Z",
+        "YasSiniri": 0
+      },
+      {
+        "SeansNo": 2,
+        "FilmAdi": "Deniz Feneri",
+        "SalonAdi": "Salon 1",
+        "BaslangicZamani": "2026-12-25T14:00:00.000Z",
+        "BitisZamani": "2026-12-25T15:51:00.000Z",
+        "YasSiniri": 6
+      },
+      {
+        "SeansNo": 6,
+        "FilmAdi": "Gece Yarısı",
+        "SalonAdi": "Salon 2",
+        "BaslangicZamani": "2026-12-25T14:00:00.000Z",
+        "BitisZamani": "2026-12-25T15:39:00.000Z",
+        "YasSiniri": 15
+      },
+      {
+        "SeansNo": 17,
+        "FilmAdi": "Kırmızı Ay",
+        "SalonAdi": "Salon 5 (IMAX)",
+        "BaslangicZamani": "2026-12-25T15:00:00.000Z",
+        "BitisZamani": "2026-12-25T16:36:00.000Z",
+        "YasSiniri": 18
+      },
+      {
+        "SeansNo": 10,
+        "FilmAdi": "Kayıp Mektup",
+        "SalonAdi": "Salon 3 (VIP)",
+        "BaslangicZamani": "2026-12-25T16:00:00.000Z",
+        "BitisZamani": "2026-12-25T18:00:00.000Z",
+        "YasSiniri": 12
+      },
+      {
+        "SeansNo": 14,
+        "FilmAdi": "Kayıp Şehrin Işıkları",
+        "SalonAdi": "Salon 4 (3D)",
+        "BaslangicZamani": "2026-12-25T16:00:00.000Z",
+        "BitisZamani": "2026-12-25T17:58:00.000Z",
+        "YasSiniri": 12
+      },
+      {
+        "SeansNo": 7,
+        "FilmAdi": "Kar Tanesi",
+        "SalonAdi": "Salon 2",
+        "BaslangicZamani": "2026-12-25T16:30:00.000Z",
+        "BitisZamani": "2026-12-25T18:15:00.000Z",
+        "YasSiniri": 0
+      },
+      {
+        "SeansNo": 3,
+        "FilmAdi": "Zamanın Kapıları",
+        "SalonAdi": "Salon 1",
+        "BaslangicZamani": "2026-12-25T17:00:00.000Z",
+        "BitisZamani": "2026-12-25T19:14:00.000Z",
+        "YasSiniri": 12
+      },
+      {
+        "SeansNo": 18,
+        "FilmAdi": "Yedi Tepeler",
+        "SalonAdi": "Salon 5 (IMAX)",
+        "BaslangicZamani": "2026-12-25T17:30:00.000Z",
+        "BitisZamani": "2026-12-25T19:35:00.000Z",
+        "YasSiniri": 12
+      },
+      {
+        "SeansNo": 8,
+        "FilmAdi": "Kırmızı Ay",
+        "SalonAdi": "Salon 2",
+        "BaslangicZamani": "2026-12-25T19:00:00.000Z",
+        "BitisZamani": "2026-12-25T20:36:00.000Z",
+        "YasSiniri": 18
+      },
+      {
+        "SeansNo": 11,
+        "FilmAdi": "Deniz Feneri",
+        "SalonAdi": "Salon 3 (VIP)",
+        "BaslangicZamani": "2026-12-25T19:00:00.000Z",
+        "BitisZamani": "2026-12-25T20:51:00.000Z",
+        "YasSiniri": 6
+      },
+      {
+        "SeansNo": 15,
+        "FilmAdi": "Camdan Ev",
+        "SalonAdi": "Salon 4 (3D)",
+        "BaslangicZamani": "2026-12-25T19:00:00.000Z",
+        "BitisZamani": "2026-12-25T20:48:00.000Z",
+        "YasSiniri": 6
+      },
+      {
+        "SeansNo": 4,
+        "FilmAdi": "Son Tren",
+        "SalonAdi": "Salon 1",
+        "BaslangicZamani": "2026-12-25T20:30:00.000Z",
+        "BitisZamani": "2026-12-25T22:12:00.000Z",
+        "YasSiniri": 15
+      },
+      {
+        "SeansNo": 19,
+        "FilmAdi": "Kayıp Mektup",
+        "SalonAdi": "Salon 5 (IMAX)",
+        "BaslangicZamani": "2026-12-25T20:30:00.000Z",
+        "BitisZamani": "2026-12-25T22:30:00.000Z",
+        "YasSiniri": 12
+      },
+      {
+        "SeansNo": 20,
+        "FilmAdi": "Zamanın Kapıları",
+        "SalonAdi": "Salon 1",
+        "BaslangicZamani": "2026-12-26T11:00:00.000Z",
+        "BitisZamani": "2026-12-26T13:14:00.000Z",
+        "YasSiniri": 12
+      },
+      {
+        "SeansNo": 24,
+        "FilmAdi": "Camdan Ev",
+        "SalonAdi": "Salon 2",
+        "BaslangicZamani": "2026-12-26T11:00:00.000Z",
+        "BitisZamani": "2026-12-26T12:48:00.000Z",
+        "YasSiniri": 6
+      },
+      {
+        "SeansNo": 28,
+        "FilmAdi": "Kayıp Mektup",
+        "SalonAdi": "Salon 3 (VIP)",
+        "BaslangicZamani": "2026-12-26T13:30:00.000Z",
+        "BitisZamani": "2026-12-26T15:30:00.000Z",
+        "YasSiniri": 12
+      },
+      {
+        "SeansNo": 25,
+        "FilmAdi": "Kar Tanesi",
+        "SalonAdi": "Salon 2",
+        "BaslangicZamani": "2026-12-26T14:00:00.000Z",
+        "BitisZamani": "2026-12-26T15:45:00.000Z",
+        "YasSiniri": 0
+      },
+      {
+        "SeansNo": 21,
+        "FilmAdi": "Kayıp Şehrin Işıkları",
+        "SalonAdi": "Salon 1",
+        "BaslangicZamani": "2026-12-26T14:30:00.000Z",
+        "BitisZamani": "2026-12-26T16:28:00.000Z",
+        "YasSiniri": 12
+      },
+      {
+        "SeansNo": 29,
+        "FilmAdi": "Yedi Tepeler",
+        "SalonAdi": "Salon 3 (VIP)",
+        "BaslangicZamani": "2026-12-26T16:30:00.000Z",
+        "BitisZamani": "2026-12-26T18:35:00.000Z",
+        "YasSiniri": 12
+      },
+      {
+        "SeansNo": 22,
+        "FilmAdi": "Son Tren",
+        "SalonAdi": "Salon 1",
+        "BaslangicZamani": "2026-12-26T17:00:00.000Z",
+        "BitisZamani": "2026-12-26T18:42:00.000Z",
+        "YasSiniri": 15
+      },
+      {
+        "SeansNo": 26,
+        "FilmAdi": "Gece Yarısı",
+        "SalonAdi": "Salon 2",
+        "BaslangicZamani": "2026-12-26T17:00:00.000Z",
+        "BitisZamani": "2026-12-26T18:39:00.000Z",
+        "YasSiniri": 15
+      },
+      {
+        "SeansNo": 27,
+        "FilmAdi": "Deniz Feneri",
+        "SalonAdi": "Salon 2",
+        "BaslangicZamani": "2026-12-26T19:30:00.000Z",
+        "BitisZamani": "2026-12-26T21:21:00.000Z",
+        "YasSiniri": 6
+      },
+      {
+        "SeansNo": 23,
+        "FilmAdi": "Kırmızı Ay",
+        "SalonAdi": "Salon 1",
+        "BaslangicZamani": "2026-12-26T20:00:00.000Z",
+        "BitisZamani": "2026-12-26T21:36:00.000Z",
+        "YasSiniri": 18
+      },
+      {
+        "SeansNo": 30,
+        "FilmAdi": "Rüzgarın İzinde",
+        "SalonAdi": "Salon 3 (VIP)",
+        "BaslangicZamani": "2026-12-26T20:00:00.000Z",
+        "BitisZamani": "2026-12-26T21:32:00.000Z",
+        "YasSiniri": 0
+      },
+      {
+        "SeansNo": 31,
+        "FilmAdi": "Kayıp Mektup",
+        "SalonAdi": "Salon 4 (3D)",
+        "BaslangicZamani": "2026-12-27T11:00:00.000Z",
+        "BitisZamani": "2026-12-27T13:00:00.000Z",
+        "YasSiniri": 12
+      },
+      {
+        "SeansNo": 33,
+        "FilmAdi": "Kayıp Şehrin Işıkları",
+        "SalonAdi": "Salon 5 (IMAX)",
+        "BaslangicZamani": "2026-12-27T11:30:00.000Z",
+        "BitisZamani": "2026-12-27T13:28:00.000Z",
+        "YasSiniri": 12
+      },
+      {
+        "SeansNo": 32,
+        "FilmAdi": "Zamanın Kapıları",
+        "SalonAdi": "Salon 4 (3D)",
+        "BaslangicZamani": "2026-12-27T14:00:00.000Z",
+        "BitisZamani": "2026-12-27T16:14:00.000Z",
+        "YasSiniri": 12
+      },
+      {
+        "SeansNo": 34,
+        "FilmAdi": "Deniz Feneri",
+        "SalonAdi": "Salon 5 (IMAX)",
+        "BaslangicZamani": "2026-12-27T15:00:00.000Z",
+        "BitisZamani": "2026-12-27T16:51:00.000Z",
+        "YasSiniri": 6
+      },
+      {
+        "SeansNo": 35,
+        "FilmAdi": "Son Tren",
+        "SalonAdi": "Salon 5 (IMAX)",
+        "BaslangicZamani": "2026-12-27T19:00:00.000Z",
+        "BitisZamani": "2026-12-27T20:42:00.000Z",
+        "YasSiniri": 15
+      },
+      {
+        "SeansNo": 36,
+        "FilmAdi": "Kar Tanesi",
+        "SalonAdi": "Salon 1",
+        "BaslangicZamani": "2026-12-28T12:00:00.000Z",
+        "BitisZamani": "2026-12-28T13:45:00.000Z",
+        "YasSiniri": 0
+      },
+      {
+        "SeansNo": 38,
+        "FilmAdi": "Rüzgarın İzinde",
+        "SalonAdi": "Salon 2",
+        "BaslangicZamani": "2026-12-28T13:00:00.000Z",
+        "BitisZamani": "2026-12-28T14:32:00.000Z",
+        "YasSiniri": 0
+      },
+      {
+        "SeansNo": 37,
+        "FilmAdi": "Yedi Tepeler",
+        "SalonAdi": "Salon 1",
+        "BaslangicZamani": "2026-12-28T15:00:00.000Z",
+        "BitisZamani": "2026-12-28T17:05:00.000Z",
+        "YasSiniri": 12
+      },
+      {
+        "SeansNo": 39,
+        "FilmAdi": "Camdan Ev",
+        "SalonAdi": "Salon 2",
+        "BaslangicZamani": "2026-12-28T16:00:00.000Z",
+        "BitisZamani": "2026-12-28T17:48:00.000Z",
+        "YasSiniri": 6
+      },
+      {
+        "SeansNo": 40,
+        "FilmAdi": "Kırmızı Ay",
+        "SalonAdi": "Salon 4 (3D)",
+        "BaslangicZamani": "2026-12-28T19:30:00.000Z",
+        "BitisZamani": "2026-12-28T21:06:00.000Z",
+        "YasSiniri": 18
+      },
+      {
+        "SeansNo": 41,
+        "FilmAdi": "Ege'de Bir Yaz",
+        "SalonAdi": "Salon 2",
+        "BaslangicZamani": "2026-12-29T19:00:00.000Z",
+        "BitisZamani": "2026-12-29T20:55:00.000Z",
+        "YasSiniri": 6
+      }
+    ]
+  },
+  {
+    "no": "S2",
+    "baslik": "Filmler ve turleri (FILM - FILM_TUR - TUR coka-cok iliskisi)",
+    "sql": "SELECT f.FilmNo,\n       f.FilmAdi,\n       STRING_AGG(t.TurAdi, N', ') WITHIN GROUP (ORDER BY t.TurAdi) AS Turler\nFROM dbo.FILM AS f\nINNER JOIN dbo.FILM_TUR AS ft ON ft.FilmNo = f.FilmNo\nINNER JOIN dbo.TUR      AS t  ON t.TurNo = ft.TurNo\nGROUP BY f.FilmNo, f.FilmAdi\nORDER BY f.FilmAdi;",
+    "kolonlar": [
+      "FilmNo",
+      "FilmAdi",
+      "Turler"
+    ],
+    "satirlar": [
+      {
+        "FilmNo": 8,
+        "FilmAdi": "Camdan Ev",
+        "Turler": "Dram, Romantik"
+      },
+      {
+        "FilmNo": 3,
+        "FilmAdi": "Deniz Feneri",
+        "Turler": "Dram, Romantik"
+      },
+      {
+        "FilmNo": 11,
+        "FilmAdi": "Ege'de Bir Yaz",
+        "Turler": "Komedi, Romantik"
+      },
+      {
+        "FilmNo": 7,
+        "FilmAdi": "Gece Yarısı",
+        "Turler": "Aksiyon, Gerilim"
+      },
+      {
+        "FilmNo": 10,
+        "FilmAdi": "Kar Tanesi",
+        "Turler": "Animasyon, Romantik"
+      },
+      {
+        "FilmNo": 12,
+        "FilmAdi": "Kayıp Mektup",
+        "Turler": "Dram, Gerilim"
+      },
+      {
+        "FilmNo": 1,
+        "FilmAdi": "Kayıp Şehrin Işıkları",
+        "Turler": "Bilim Kurgu, Gerilim"
+      },
+      {
+        "FilmNo": 4,
+        "FilmAdi": "Kırmızı Ay",
+        "Turler": "Aksiyon, Gerilim"
+      },
+      {
+        "FilmNo": 9,
+        "FilmAdi": "Rüzgarın İzinde",
+        "Turler": "Animasyon, Komedi"
+      },
+      {
+        "FilmNo": 2,
+        "FilmAdi": "Son Tren",
+        "Turler": "Dram, Gerilim"
+      },
+      {
+        "FilmNo": 6,
+        "FilmAdi": "Yedi Tepeler",
+        "Turler": "Aksiyon, Dram"
+      },
+      {
+        "FilmNo": 5,
+        "FilmAdi": "Zamanın Kapıları",
+        "Turler": "Aksiyon, Bilim Kurgu"
+      }
+    ]
+  },
+  {
+    "no": "S3",
+    "baslik": "Film kadrosu (FILM - FILM_OYUNCU - OYUNCU coka-cok iliskisi)",
+    "sql": "SELECT f.FilmAdi,\n       o.Ad + N' ' + o.Soyad AS Oyuncu,\n       fo.RolAdi\nFROM dbo.FILM AS f\nINNER JOIN dbo.FILM_OYUNCU AS fo ON fo.FilmNo = f.FilmNo\nINNER JOIN dbo.OYUNCU      AS o  ON o.OyuncuNo = fo.OyuncuNo\nORDER BY f.FilmAdi, fo.RolAdi;",
+    "kolonlar": [
+      "FilmAdi",
+      "Oyuncu",
+      "RolAdi"
+    ],
+    "satirlar": [
+      {
+        "FilmAdi": "Camdan Ev",
+        "Oyuncu": "Yaren Güneş",
+        "RolAdi": "Defne"
+      },
+      {
+        "FilmAdi": "Camdan Ev",
+        "Oyuncu": "Caner Bulut",
+        "RolAdi": "Emre"
+      },
+      {
+        "FilmAdi": "Camdan Ev",
+        "Oyuncu": "Selin Yamaç",
+        "RolAdi": "Mine"
+      },
+      {
+        "FilmAdi": "Deniz Feneri",
+        "Oyuncu": "Baran Doğan",
+        "RolAdi": "Baran"
+      },
+      {
+        "FilmAdi": "Deniz Feneri",
+        "Oyuncu": "Hakan Özkan",
+        "RolAdi": "Fenerci Hakan"
+      },
+      {
+        "FilmAdi": "Deniz Feneri",
+        "Oyuncu": "Zeynep Aksoy",
+        "RolAdi": "Zeynep"
+      },
+      {
+        "FilmAdi": "Ege'de Bir Yaz",
+        "Oyuncu": "İrem Taş",
+        "RolAdi": "Deniz"
+      },
+      {
+        "FilmAdi": "Ege'de Bir Yaz",
+        "Oyuncu": "Baran Doğan",
+        "RolAdi": "Efe"
+      },
+      {
+        "FilmAdi": "Ege'de Bir Yaz",
+        "Oyuncu": "Tolga Keskin",
+        "RolAdi": "Kaptan Tolga"
+      },
+      {
+        "FilmAdi": "Ege'de Bir Yaz",
+        "Oyuncu": "Elif Korkmaz",
+        "RolAdi": "Zeynep"
+      },
+      {
+        "FilmAdi": "Gece Yarısı",
+        "Oyuncu": "Mert Soylu",
+        "RolAdi": "Nuri"
+      },
+      {
+        "FilmAdi": "Gece Yarısı",
+        "Oyuncu": "Okan Erdem",
+        "RolAdi": "Rasim"
+      },
+      {
+        "FilmAdi": "Gece Yarısı",
+        "Oyuncu": "Derya Çelik",
+        "RolAdi": "Selin"
+      },
+      {
+        "FilmAdi": "Kar Tanesi",
+        "Oyuncu": "Melis Arslan",
+        "RolAdi": "Ayaz"
+      },
+      {
+        "FilmAdi": "Kar Tanesi",
+        "Oyuncu": "Hakan Özkan",
+        "RolAdi": "Bilge Dede"
+      },
+      {
+        "FilmAdi": "Kar Tanesi",
+        "Oyuncu": "Zeynep Aksoy",
+        "RolAdi": "Karbeyaz"
+      },
+      {
+        "FilmAdi": "Kayıp Mektup",
+        "Oyuncu": "Selin Yamaç",
+        "RolAdi": "Elif"
+      },
+      {
+        "FilmAdi": "Kayıp Mektup",
+        "Oyuncu": "Kerem Aydın",
+        "RolAdi": "Kaan"
+      },
+      {
+        "FilmAdi": "Kayıp Mektup",
+        "Oyuncu": "Okan Erdem",
+        "RolAdi": "Postacı Rasim"
+      },
+      {
+        "FilmAdi": "Kayıp Mektup",
+        "Oyuncu": "Yaren Güneş",
+        "RolAdi": "Selin'in gençliği"
+      },
+      {
+        "FilmAdi": "Kayıp Şehrin Işıkları",
+        "Oyuncu": "Kerem Aydın",
+        "RolAdi": "Arda"
+      },
+      {
+        "FilmAdi": "Kayıp Şehrin Işıkları",
+        "Oyuncu": "Derya Çelik",
+        "RolAdi": "Leyla"
+      },
+      {
+        "FilmAdi": "Kayıp Şehrin Işıkları",
+        "Oyuncu": "Mert Soylu",
+        "RolAdi": "Profesör Ender"
+      },
+      {
+        "FilmAdi": "Kayıp Şehrin Işıkları",
+        "Oyuncu": "Selin Yamaç",
+        "RolAdi": "Selin"
+      },
+      {
+        "FilmAdi": "Kırmızı Ay",
+        "Oyuncu": "Caner Bulut",
+        "RolAdi": "Kadir"
+      },
+      {
+        "FilmAdi": "Kırmızı Ay",
+        "Oyuncu": "Mert Soylu",
+        "RolAdi": "Komiser Sarp"
+      },
+      {
+        "FilmAdi": "Kırmızı Ay",
+        "Oyuncu": "Melis Arslan",
+        "RolAdi": "Nehir"
+      },
+      {
+        "FilmAdi": "Rüzgarın İzinde",
+        "Oyuncu": "Yaren Güneş",
+        "RolAdi": "Kıvılcım"
+      },
+      {
+        "FilmAdi": "Rüzgarın İzinde",
+        "Oyuncu": "İrem Taş",
+        "RolAdi": "Rüzgar"
+      },
+      {
+        "FilmAdi": "Rüzgarın İzinde",
+        "Oyuncu": "Tolga Keskin",
+        "RolAdi": "Usta Ali"
+      },
+      {
+        "FilmAdi": "Son Tren",
+        "Oyuncu": "Elif Korkmaz",
+        "RolAdi": "Elif"
+      },
+      {
+        "FilmAdi": "Son Tren",
+        "Oyuncu": "Okan Erdem",
+        "RolAdi": "Kondüktör Rıza"
+      },
+      {
+        "FilmAdi": "Son Tren",
+        "Oyuncu": "Kerem Aydın",
+        "RolAdi": "Mert"
+      },
+      {
+        "FilmAdi": "Yedi Tepeler",
+        "Oyuncu": "Zeynep Aksoy",
+        "RolAdi": "Fatma"
+      },
+      {
+        "FilmAdi": "Yedi Tepeler",
+        "Oyuncu": "Hakan Özkan",
+        "RolAdi": "Muhtar Hakan"
+      },
+      {
+        "FilmAdi": "Yedi Tepeler",
+        "Oyuncu": "Baran Doğan",
+        "RolAdi": "Yusuf"
+      },
+      {
+        "FilmAdi": "Zamanın Kapıları",
+        "Oyuncu": "Elif Korkmaz",
+        "RolAdi": "Aylin"
+      },
+      {
+        "FilmAdi": "Zamanın Kapıları",
+        "Oyuncu": "Kerem Aydın",
+        "RolAdi": "Deniz"
+      },
+      {
+        "FilmAdi": "Zamanın Kapıları",
+        "Oyuncu": "Tolga Keskin",
+        "RolAdi": "Profesör Tunç"
+      },
+      {
+        "FilmAdi": "Zamanın Kapıları",
+        "Oyuncu": "İrem Taş",
+        "RolAdi": "Zehra"
+      }
+    ]
+  },
+  {
+    "no": "S4",
+    "baslik": "Film bazinda satilan bilet sayisi ve hasilar",
+    "sql": "SELECT f.FilmAdi,\n       COUNT(b.BiletNo) AS SatilanBilet,\n       COALESCE(SUM(b.BirimFiyat), 0) AS Hasilat\nFROM dbo.FILM AS f\nLEFT JOIN dbo.SEANS AS s ON s.FilmNo = f.FilmNo\nLEFT JOIN dbo.BILET AS b ON b.SeansNo = s.SeansNo\nGROUP BY f.FilmNo, f.FilmAdi\nORDER BY Hasilat DESC, f.FilmAdi;",
+    "kolonlar": [
+      "FilmAdi",
+      "SatilanBilet",
+      "Hasilat"
+    ],
+    "satirlar": [
+      {
+        "FilmAdi": "Zamanın Kapıları",
+        "SatilanBilet": 15,
+        "Hasilat": 2200
+      },
+      {
+        "FilmAdi": "Kayıp Şehrin Işıkları",
+        "SatilanBilet": 12,
+        "Hasilat": 1840
+      },
+      {
+        "FilmAdi": "Kayıp Mektup",
+        "SatilanBilet": 11,
+        "Hasilat": 1760
+      },
+      {
+        "FilmAdi": "Kırmızı Ay",
+        "SatilanBilet": 10,
+        "Hasilat": 1600
+      },
+      {
+        "FilmAdi": "Deniz Feneri",
+        "SatilanBilet": 9,
+        "Hasilat": 1320
+      },
+      {
+        "FilmAdi": "Yedi Tepeler",
+        "SatilanBilet": 8,
+        "Hasilat": 1240
+      },
+      {
+        "FilmAdi": "Rüzgarın İzinde",
+        "SatilanBilet": 9,
+        "Hasilat": 1180
+      },
+      {
+        "FilmAdi": "Gece Yarısı",
+        "SatilanBilet": 7,
+        "Hasilat": 1140
+      },
+      {
+        "FilmAdi": "Kar Tanesi",
+        "SatilanBilet": 8,
+        "Hasilat": 1080
+      },
+      {
+        "FilmAdi": "Son Tren",
+        "SatilanBilet": 8,
+        "Hasilat": 1080
+      },
+      {
+        "FilmAdi": "Camdan Ev",
+        "SatilanBilet": 7,
+        "Hasilat": 1060
+      },
+      {
+        "FilmAdi": "Ege'de Bir Yaz",
+        "SatilanBilet": 0,
+        "Hasilat": 0
+      }
+    ]
+  },
+  {
+    "no": "S5",
+    "baslik": "Salon kapasiteleri (KOLTUK tablosundan) ve koltuk tipi dagilimi",
+    "sql": "SELECT sa.SalonAdi,\n       sa.SalonTipi,\n       COUNT(k.KoltukNo) AS Kapasite,\n       SUM(CASE WHEN k.KoltukTipi = N'VIP'     THEN 1 ELSE 0 END) AS VipKoltuk,\n       SUM(CASE WHEN k.KoltukTipi = N'Engelli' THEN 1 ELSE 0 END) AS EngelliKoltuk\nFROM dbo.SALON AS sa\nINNER JOIN dbo.KOLTUK AS k ON k.SalonNo = sa.SalonNo\nGROUP BY sa.SalonNo, sa.SalonAdi, sa.SalonTipi\nORDER BY sa.SalonNo;",
+    "kolonlar": [
+      "SalonAdi",
+      "SalonTipi",
+      "Kapasite",
+      "VipKoltuk",
+      "EngelliKoltuk"
+    ],
+    "satirlar": [
+      {
+        "SalonAdi": "Salon 1",
+        "SalonTipi": "Standart",
+        "Kapasite": 48,
+        "VipKoltuk": 0,
+        "EngelliKoltuk": 2
+      },
+      {
+        "SalonAdi": "Salon 2",
+        "SalonTipi": "Standart",
+        "Kapasite": 40,
+        "VipKoltuk": 0,
+        "EngelliKoltuk": 2
+      },
+      {
+        "SalonAdi": "Salon 3 (VIP)",
+        "SalonTipi": "VIP",
+        "Kapasite": 24,
+        "VipKoltuk": 22,
+        "EngelliKoltuk": 2
+      },
+      {
+        "SalonAdi": "Salon 4 (3D)",
+        "SalonTipi": "3D",
+        "Kapasite": 42,
+        "VipKoltuk": 0,
+        "EngelliKoltuk": 2
+      },
+      {
+        "SalonAdi": "Salon 5 (IMAX)",
+        "SalonTipi": "IMAX",
+        "Kapasite": 50,
+        "VipKoltuk": 0,
+        "EngelliKoltuk": 2
+      }
+    ]
+  },
+  {
+    "no": "S6",
+    "baslik": "Yaklasan seanslarin doluluk orani (en dolu olanlar)",
+    "sql": "SELECT s.SeansNo,\n       f.FilmAdi,\n       sa.SalonAdi,\n       s.BaslangicZamani,\n       COUNT(k.KoltukNo) AS Kapasite,\n       COUNT(b.BiletNo) AS Satilan,\n       COUNT(k.KoltukNo) - COUNT(b.BiletNo) AS Bos,\n       CAST(COUNT(b.BiletNo) * 100.0 / COUNT(k.KoltukNo) AS decimal(5, 2)) AS DolulukYuzde\nFROM dbo.SEANS AS s\nINNER JOIN dbo.FILM  AS f  ON f.FilmNo = s.FilmNo\nINNER JOIN dbo.SALON AS sa ON sa.SalonNo = s.SalonNo\nINNER JOIN dbo.KOLTUK AS k ON k.SalonNo = s.SalonNo\nLEFT JOIN dbo.BILET AS b ON b.SeansNo = s.SeansNo AND b.KoltukNo = k.KoltukNo\nWHERE s.BaslangicZamani >= SYSDATETIME()\nGROUP BY s.SeansNo, f.FilmAdi, sa.SalonAdi, s.BaslangicZamani\nHAVING COUNT(b.BiletNo) > 0\nORDER BY DolulukYuzde DESC, s.BaslangicZamani;",
+    "kolonlar": [
+      "SeansNo",
+      "FilmAdi",
+      "SalonAdi",
+      "BaslangicZamani",
+      "Kapasite",
+      "Satilan",
+      "Bos",
+      "DolulukYuzde"
+    ],
+    "satirlar": [
+      {
+        "SeansNo": 9,
+        "FilmAdi": "Yedi Tepeler",
+        "SalonAdi": "Salon 3 (VIP)",
+        "BaslangicZamani": "2026-12-25T13:00:00.000Z",
+        "Kapasite": 24,
+        "Satilan": 3,
+        "Bos": 21,
+        "DolulukYuzde": 12.5
+      },
+      {
+        "SeansNo": 10,
+        "FilmAdi": "Kayıp Mektup",
+        "SalonAdi": "Salon 3 (VIP)",
+        "BaslangicZamani": "2026-12-25T16:00:00.000Z",
+        "Kapasite": 24,
+        "Satilan": 3,
+        "Bos": 21,
+        "DolulukYuzde": 12.5
+      },
+      {
+        "SeansNo": 28,
+        "FilmAdi": "Kayıp Mektup",
+        "SalonAdi": "Salon 3 (VIP)",
+        "BaslangicZamani": "2026-12-26T13:30:00.000Z",
+        "Kapasite": 24,
+        "Satilan": 3,
+        "Bos": 21,
+        "DolulukYuzde": 12.5
+      },
+      {
+        "SeansNo": 16,
+        "FilmAdi": "Zamanın Kapıları",
+        "SalonAdi": "Salon 5 (IMAX)",
+        "BaslangicZamani": "2026-12-25T12:00:00.000Z",
+        "Kapasite": 50,
+        "Satilan": 5,
+        "Bos": 45,
+        "DolulukYuzde": 10
+      },
+      {
+        "SeansNo": 6,
+        "FilmAdi": "Gece Yarısı",
+        "SalonAdi": "Salon 2",
+        "BaslangicZamani": "2026-12-25T14:00:00.000Z",
+        "Kapasite": 40,
+        "Satilan": 4,
+        "Bos": 36,
+        "DolulukYuzde": 10
+      },
+      {
+        "SeansNo": 24,
+        "FilmAdi": "Camdan Ev",
+        "SalonAdi": "Salon 2",
+        "BaslangicZamani": "2026-12-26T11:00:00.000Z",
+        "Kapasite": 40,
+        "Satilan": 4,
+        "Bos": 36,
+        "DolulukYuzde": 10
+      },
+      {
+        "SeansNo": 13,
+        "FilmAdi": "Rüzgarın İzinde",
+        "SalonAdi": "Salon 4 (3D)",
+        "BaslangicZamani": "2026-12-25T13:30:00.000Z",
+        "Kapasite": 42,
+        "Satilan": 4,
+        "Bos": 38,
+        "DolulukYuzde": 9.52
+      },
+      {
+        "SeansNo": 1,
+        "FilmAdi": "Kayıp Şehrin Işıkları",
+        "SalonAdi": "Salon 1",
+        "BaslangicZamani": "2026-12-25T11:00:00.000Z",
+        "Kapasite": 48,
+        "Satilan": 4,
+        "Bos": 44,
+        "DolulukYuzde": 8.33
+      },
+      {
+        "SeansNo": 3,
+        "FilmAdi": "Zamanın Kapıları",
+        "SalonAdi": "Salon 1",
+        "BaslangicZamani": "2026-12-25T17:00:00.000Z",
+        "Kapasite": 48,
+        "Satilan": 4,
+        "Bos": 44,
+        "DolulukYuzde": 8.33
+      },
+      {
+        "SeansNo": 11,
+        "FilmAdi": "Deniz Feneri",
+        "SalonAdi": "Salon 3 (VIP)",
+        "BaslangicZamani": "2026-12-25T19:00:00.000Z",
+        "Kapasite": 24,
+        "Satilan": 2,
+        "Bos": 22,
+        "DolulukYuzde": 8.33
+      },
+      {
+        "SeansNo": 4,
+        "FilmAdi": "Son Tren",
+        "SalonAdi": "Salon 1",
+        "BaslangicZamani": "2026-12-25T20:30:00.000Z",
+        "Kapasite": 48,
+        "Satilan": 4,
+        "Bos": 44,
+        "DolulukYuzde": 8.33
+      },
+      {
+        "SeansNo": 29,
+        "FilmAdi": "Yedi Tepeler",
+        "SalonAdi": "Salon 3 (VIP)",
+        "BaslangicZamani": "2026-12-26T16:30:00.000Z",
+        "Kapasite": 24,
+        "Satilan": 2,
+        "Bos": 22,
+        "DolulukYuzde": 8.33
+      },
+      {
+        "SeansNo": 30,
+        "FilmAdi": "Rüzgarın İzinde",
+        "SalonAdi": "Salon 3 (VIP)",
+        "BaslangicZamani": "2026-12-26T20:00:00.000Z",
+        "Kapasite": 24,
+        "Satilan": 2,
+        "Bos": 22,
+        "DolulukYuzde": 8.33
+      },
+      {
+        "SeansNo": 5,
+        "FilmAdi": "Rüzgarın İzinde",
+        "SalonAdi": "Salon 2",
+        "BaslangicZamani": "2026-12-25T11:30:00.000Z",
+        "Kapasite": 40,
+        "Satilan": 3,
+        "Bos": 37,
+        "DolulukYuzde": 7.5
+      },
+      {
+        "SeansNo": 7,
+        "FilmAdi": "Kar Tanesi",
+        "SalonAdi": "Salon 2",
+        "BaslangicZamani": "2026-12-25T16:30:00.000Z",
+        "Kapasite": 40,
+        "Satilan": 3,
+        "Bos": 37,
+        "DolulukYuzde": 7.5
+      },
+      {
+        "SeansNo": 8,
+        "FilmAdi": "Kırmızı Ay",
+        "SalonAdi": "Salon 2",
+        "BaslangicZamani": "2026-12-25T19:00:00.000Z",
+        "Kapasite": 40,
+        "Satilan": 3,
+        "Bos": 37,
+        "DolulukYuzde": 7.5
+      },
+      {
+        "SeansNo": 26,
+        "FilmAdi": "Gece Yarısı",
+        "SalonAdi": "Salon 2",
+        "BaslangicZamani": "2026-12-26T17:00:00.000Z",
+        "Kapasite": 40,
+        "Satilan": 3,
+        "Bos": 37,
+        "DolulukYuzde": 7.5
+      },
+      {
+        "SeansNo": 12,
+        "FilmAdi": "Kar Tanesi",
+        "SalonAdi": "Salon 4 (3D)",
+        "BaslangicZamani": "2026-12-25T11:00:00.000Z",
+        "Kapasite": 42,
+        "Satilan": 3,
+        "Bos": 39,
+        "DolulukYuzde": 7.14
+      },
+      {
+        "SeansNo": 14,
+        "FilmAdi": "Kayıp Şehrin Işıkları",
+        "SalonAdi": "Salon 4 (3D)",
+        "BaslangicZamani": "2026-12-25T16:00:00.000Z",
+        "Kapasite": 42,
+        "Satilan": 3,
+        "Bos": 39,
+        "DolulukYuzde": 7.14
+      },
+      {
+        "SeansNo": 15,
+        "FilmAdi": "Camdan Ev",
+        "SalonAdi": "Salon 4 (3D)",
+        "BaslangicZamani": "2026-12-25T19:00:00.000Z",
+        "Kapasite": 42,
+        "Satilan": 3,
+        "Bos": 39,
+        "DolulukYuzde": 7.14
+      },
+      {
+        "SeansNo": 32,
+        "FilmAdi": "Zamanın Kapıları",
+        "SalonAdi": "Salon 4 (3D)",
+        "BaslangicZamani": "2026-12-27T14:00:00.000Z",
+        "Kapasite": 42,
+        "Satilan": 3,
+        "Bos": 39,
+        "DolulukYuzde": 7.14
+      },
+      {
+        "SeansNo": 2,
+        "FilmAdi": "Deniz Feneri",
+        "SalonAdi": "Salon 1",
+        "BaslangicZamani": "2026-12-25T14:00:00.000Z",
+        "Kapasite": 48,
+        "Satilan": 3,
+        "Bos": 45,
+        "DolulukYuzde": 6.25
+      },
+      {
+        "SeansNo": 20,
+        "FilmAdi": "Zamanın Kapıları",
+        "SalonAdi": "Salon 1",
+        "BaslangicZamani": "2026-12-26T11:00:00.000Z",
+        "Kapasite": 48,
+        "Satilan": 3,
+        "Bos": 45,
+        "DolulukYuzde": 6.25
+      },
+      {
+        "SeansNo": 21,
+        "FilmAdi": "Kayıp Şehrin Işıkları",
+        "SalonAdi": "Salon 1",
+        "BaslangicZamani": "2026-12-26T14:30:00.000Z",
+        "Kapasite": 48,
+        "Satilan": 3,
+        "Bos": 45,
+        "DolulukYuzde": 6.25
+      },
+      {
+        "SeansNo": 17,
+        "FilmAdi": "Kırmızı Ay",
+        "SalonAdi": "Salon 5 (IMAX)",
+        "BaslangicZamani": "2026-12-25T15:00:00.000Z",
+        "Kapasite": 50,
+        "Satilan": 3,
+        "Bos": 47,
+        "DolulukYuzde": 6
+      },
+      {
+        "SeansNo": 18,
+        "FilmAdi": "Yedi Tepeler",
+        "SalonAdi": "Salon 5 (IMAX)",
+        "BaslangicZamani": "2026-12-25T17:30:00.000Z",
+        "Kapasite": 50,
+        "Satilan": 3,
+        "Bos": 47,
+        "DolulukYuzde": 6
+      },
+      {
+        "SeansNo": 19,
+        "FilmAdi": "Kayıp Mektup",
+        "SalonAdi": "Salon 5 (IMAX)",
+        "BaslangicZamani": "2026-12-25T20:30:00.000Z",
+        "Kapasite": 50,
+        "Satilan": 3,
+        "Bos": 47,
+        "DolulukYuzde": 6
+      },
+      {
+        "SeansNo": 25,
+        "FilmAdi": "Kar Tanesi",
+        "SalonAdi": "Salon 2",
+        "BaslangicZamani": "2026-12-26T14:00:00.000Z",
+        "Kapasite": 40,
+        "Satilan": 2,
+        "Bos": 38,
+        "DolulukYuzde": 5
+      },
+      {
+        "SeansNo": 27,
+        "FilmAdi": "Deniz Feneri",
+        "SalonAdi": "Salon 2",
+        "BaslangicZamani": "2026-12-26T19:30:00.000Z",
+        "Kapasite": 40,
+        "Satilan": 2,
+        "Bos": 38,
+        "DolulukYuzde": 5
+      },
+      {
+        "SeansNo": 31,
+        "FilmAdi": "Kayıp Mektup",
+        "SalonAdi": "Salon 4 (3D)",
+        "BaslangicZamani": "2026-12-27T11:00:00.000Z",
+        "Kapasite": 42,
+        "Satilan": 2,
+        "Bos": 40,
+        "DolulukYuzde": 4.76
+      },
+      {
+        "SeansNo": 40,
+        "FilmAdi": "Kırmızı Ay",
+        "SalonAdi": "Salon 4 (3D)",
+        "BaslangicZamani": "2026-12-28T19:30:00.000Z",
+        "Kapasite": 42,
+        "Satilan": 2,
+        "Bos": 40,
+        "DolulukYuzde": 4.76
+      },
+      {
+        "SeansNo": 22,
+        "FilmAdi": "Son Tren",
+        "SalonAdi": "Salon 1",
+        "BaslangicZamani": "2026-12-26T17:00:00.000Z",
+        "Kapasite": 48,
+        "Satilan": 2,
+        "Bos": 46,
+        "DolulukYuzde": 4.17
+      },
+      {
+        "SeansNo": 23,
+        "FilmAdi": "Kırmızı Ay",
+        "SalonAdi": "Salon 1",
+        "BaslangicZamani": "2026-12-26T20:00:00.000Z",
+        "Kapasite": 48,
+        "Satilan": 2,
+        "Bos": 46,
+        "DolulukYuzde": 4.17
+      },
+      {
+        "SeansNo": 33,
+        "FilmAdi": "Kayıp Şehrin Işıkları",
+        "SalonAdi": "Salon 5 (IMAX)",
+        "BaslangicZamani": "2026-12-27T11:30:00.000Z",
+        "Kapasite": 50,
+        "Satilan": 2,
+        "Bos": 48,
+        "DolulukYuzde": 4
+      },
+      {
+        "SeansNo": 34,
+        "FilmAdi": "Deniz Feneri",
+        "SalonAdi": "Salon 5 (IMAX)",
+        "BaslangicZamani": "2026-12-27T15:00:00.000Z",
+        "Kapasite": 50,
+        "Satilan": 2,
+        "Bos": 48,
+        "DolulukYuzde": 4
+      },
+      {
+        "SeansNo": 35,
+        "FilmAdi": "Son Tren",
+        "SalonAdi": "Salon 5 (IMAX)",
+        "BaslangicZamani": "2026-12-27T19:00:00.000Z",
+        "Kapasite": 50,
+        "Satilan": 2,
+        "Bos": 48,
+        "DolulukYuzde": 4
+      }
+    ]
+  },
+  {
+    "no": "S7",
+    "baslik": "Gunluk bilet adedi ve ciro",
+    "sql": "SELECT CAST(b.SatisZamani AS date) AS SatisGunu,\n       COUNT(*) AS BiletSayisi,\n       SUM(b.BirimFiyat) AS GunlukCiro\nFROM dbo.BILET AS b\nGROUP BY CAST(b.SatisZamani AS date)\nORDER BY SatisGunu;",
+    "kolonlar": [
+      "SatisGunu",
+      "BiletSayisi",
+      "GunlukCiro"
+    ],
+    "satirlar": [
+      {
+        "SatisGunu": "2026-12-21T00:00:00.000Z",
+        "BiletSayisi": 19,
+        "GunlukCiro": 2860
+      },
+      {
+        "SatisGunu": "2026-12-22T00:00:00.000Z",
+        "BiletSayisi": 36,
+        "GunlukCiro": 5740
+      },
+      {
+        "SatisGunu": "2026-12-23T00:00:00.000Z",
+        "BiletSayisi": 46,
+        "GunlukCiro": 6360
+      },
+      {
+        "SatisGunu": "2026-12-24T00:00:00.000Z",
+        "BiletSayisi": 3,
+        "GunlukCiro": 540
+      }
+    ]
+  },
+  {
+    "no": "S8",
+    "baslik": "Tarife bazinda satis dagilimi",
+    "sql": "SELECT t.TarifeAdi,\n       COUNT(b.BiletNo) AS BiletSayisi,\n       COALESCE(SUM(b.BirimFiyat), 0) AS ToplamTutar,\n       COALESCE(AVG(b.BirimFiyat), 0) AS OrtalamaFiyat\nFROM dbo.TARIFE AS t\nLEFT JOIN dbo.BILET AS b ON b.TarifeNo = t.TarifeNo\nGROUP BY t.TarifeNo, t.TarifeAdi\nORDER BY BiletSayisi DESC, t.TarifeAdi;",
+    "kolonlar": [
+      "TarifeAdi",
+      "BiletSayisi",
+      "ToplamTutar",
+      "OrtalamaFiyat"
+    ],
+    "satirlar": [
+      {
+        "TarifeAdi": "Tam",
+        "BiletSayisi": 55,
+        "ToplamTutar": 9900,
+        "OrtalamaFiyat": 180
+      },
+      {
+        "TarifeAdi": "Öğrenci",
+        "BiletSayisi": 28,
+        "ToplamTutar": 3360,
+        "OrtalamaFiyat": 120
+      },
+      {
+        "TarifeAdi": "Çocuk",
+        "BiletSayisi": 10,
+        "ToplamTutar": 1000,
+        "OrtalamaFiyat": 100
+      },
+      {
+        "TarifeAdi": "65 Yaş Üstü",
+        "BiletSayisi": 7,
+        "ToplamTutar": 840,
+        "OrtalamaFiyat": 120
+      },
+      {
+        "TarifeAdi": "Engelli",
+        "BiletSayisi": 4,
+        "ToplamTutar": 400,
+        "OrtalamaFiyat": 100
+      }
+    ]
+  },
+  {
+    "no": "S9",
+    "baslik": "Hic seansi olmayan filmler (alt sorgu: NOT EXISTS)",
+    "sql": "SELECT f.FilmNo, f.FilmAdi, f.VizyonTarihi\nFROM dbo.FILM AS f\nWHERE NOT EXISTS (\n    SELECT 1 FROM dbo.SEANS AS s WHERE s.FilmNo = f.FilmNo\n)\nORDER BY f.FilmAdi;",
+    "kolonlar": [
+      "FilmNo",
+      "FilmAdi",
+      "VizyonTarihi"
+    ],
+    "satirlar": []
+  },
+  {
+    "no": "S10",
+    "baslik": "Toplam harcamasi ortalama bilet fiyatinin uzerinde olan musteriler",
+    "sql": "SELECT m.MusteriNo,\n       m.Ad + N' ' + m.Soyad AS Musteri,\n       COUNT(*) AS BiletSayisi,\n       SUM(b.BirimFiyat) AS ToplamHarcama\nFROM dbo.MUSTERI AS m\nINNER JOIN dbo.BILET AS b ON b.MusteriNo = m.MusteriNo\nGROUP BY m.MusteriNo, m.Ad, m.Soyad\nHAVING SUM(b.BirimFiyat) > (SELECT AVG(BirimFiyat) FROM dbo.BILET)\nORDER BY ToplamHarcama DESC, Musteri;",
+    "kolonlar": [
+      "MusteriNo",
+      "Musteri",
+      "BiletSayisi",
+      "ToplamHarcama"
+    ],
+    "satirlar": [
+      {
+        "MusteriNo": 13,
+        "Musteri": "Deniz Acar",
+        "BiletSayisi": 7,
+        "ToplamHarcama": 1260
+      },
+      {
+        "MusteriNo": 2,
+        "Musteri": "Ayşe Demir",
+        "BiletSayisi": 8,
+        "ToplamHarcama": 1240
+      },
+      {
+        "MusteriNo": 3,
+        "Musteri": "Mehmet Kaya",
+        "BiletSayisi": 8,
+        "ToplamHarcama": 1160
+      },
+      {
+        "MusteriNo": 4,
+        "Musteri": "Fatma Şahin",
+        "BiletSayisi": 8,
+        "ToplamHarcama": 1140
+      },
+      {
+        "MusteriNo": 1,
+        "Musteri": "Ahmet Yılmaz",
+        "BiletSayisi": 8,
+        "ToplamHarcama": 1060
+      },
+      {
+        "MusteriNo": 10,
+        "Musteri": "Kübra Arslan",
+        "BiletSayisi": 7,
+        "ToplamHarcama": 1060
+      },
+      {
+        "MusteriNo": 9,
+        "Musteri": "Onur Öztürk",
+        "BiletSayisi": 7,
+        "ToplamHarcama": 1060
+      },
+      {
+        "MusteriNo": 11,
+        "Musteri": "Serkan Polat",
+        "BiletSayisi": 7,
+        "ToplamHarcama": 1040
+      },
+      {
+        "MusteriNo": 7,
+        "Musteri": "Burak Yıldız",
+        "BiletSayisi": 7,
+        "ToplamHarcama": 1020
+      },
+      {
+        "MusteriNo": 14,
+        "Musteri": "Cemile Bulut",
+        "BiletSayisi": 7,
+        "ToplamHarcama": 1020
+      },
+      {
+        "MusteriNo": 12,
+        "Musteri": "Gamze Kurt",
+        "BiletSayisi": 7,
+        "ToplamHarcama": 1020
+      },
+      {
+        "MusteriNo": 8,
+        "Musteri": "Merve Aydın",
+        "BiletSayisi": 7,
+        "ToplamHarcama": 1020
+      },
+      {
+        "MusteriNo": 5,
+        "Musteri": "Emre Çetin",
+        "BiletSayisi": 7,
+        "ToplamHarcama": 980
+      },
+      {
+        "MusteriNo": 6,
+        "Musteri": "Zeynep Koç",
+        "BiletSayisi": 6,
+        "ToplamHarcama": 880
+      },
+      {
+        "MusteriNo": 15,
+        "Musteri": "Hakan Aksu",
+        "BiletSayisi": 3,
+        "ToplamHarcama": 540
+      }
+    ]
+  },
+  {
+    "no": "S11",
+    "baslik": "Filmlerin vizyon tarihi ve suresi uzerinde metin/tarih fonksiyonlari",
+    "sql": "SELECT f.FilmAdi,\n       FORMAT(f.VizyonTarihi, N'dd MMMM yyyy, dddd', N'tr-TR') AS VizyonTarihiUzun,\n       YEAR(f.VizyonTarihi) AS VizyonYili,\n       MONTH(f.VizyonTarihi) AS VizyonAyi,\n       LEN(f.FilmAdi) AS AdUzunlugu,\n       CONCAT(f.SureDk / 60, N' sa ', f.SureDk % 60, N' dk') AS Sure\nFROM dbo.FILM AS f\nORDER BY f.VizyonTarihi;",
+    "kolonlar": [
+      "FilmAdi",
+      "VizyonTarihiUzun",
+      "VizyonYili",
+      "VizyonAyi",
+      "AdUzunlugu",
+      "Sure"
+    ],
+    "satirlar": [
+      {
+        "FilmAdi": "Ege'de Bir Yaz",
+        "VizyonTarihiUzun": "28 Ağustos 2026, Cuma",
+        "VizyonYili": 2026,
+        "VizyonAyi": 8,
+        "AdUzunlugu": 14,
+        "Sure": "1 sa 55 dk"
+      },
+      {
+        "FilmAdi": "Yedi Tepeler",
+        "VizyonTarihiUzun": "12 Eylül 2026, Cumartesi",
+        "VizyonYili": 2026,
+        "VizyonAyi": 9,
+        "AdUzunlugu": 12,
+        "Sure": "2 sa 5 dk"
+      },
+      {
+        "FilmAdi": "Son Tren",
+        "VizyonTarihiUzun": "25 Eylül 2026, Cuma",
+        "VizyonYili": 2026,
+        "VizyonAyi": 9,
+        "AdUzunlugu": 8,
+        "Sure": "1 sa 42 dk"
+      },
+      {
+        "FilmAdi": "Kayıp Şehrin Işıkları",
+        "VizyonTarihiUzun": "16 Ekim 2026, Cuma",
+        "VizyonYili": 2026,
+        "VizyonAyi": 10,
+        "AdUzunlugu": 21,
+        "Sure": "1 sa 58 dk"
+      },
+      {
+        "FilmAdi": "Kırmızı Ay",
+        "VizyonTarihiUzun": "30 Ekim 2026, Cuma",
+        "VizyonYili": 2026,
+        "VizyonAyi": 10,
+        "AdUzunlugu": 10,
+        "Sure": "1 sa 36 dk"
+      },
+      {
+        "FilmAdi": "Deniz Feneri",
+        "VizyonTarihiUzun": "06 Kasım 2026, Cuma",
+        "VizyonYili": 2026,
+        "VizyonAyi": 11,
+        "AdUzunlugu": 12,
+        "Sure": "1 sa 51 dk"
+      },
+      {
+        "FilmAdi": "Camdan Ev",
+        "VizyonTarihiUzun": "13 Kasım 2026, Cuma",
+        "VizyonYili": 2026,
+        "VizyonAyi": 11,
+        "AdUzunlugu": 9,
+        "Sure": "1 sa 48 dk"
+      },
+      {
+        "FilmAdi": "Zamanın Kapıları",
+        "VizyonTarihiUzun": "20 Kasım 2026, Cuma",
+        "VizyonYili": 2026,
+        "VizyonAyi": 11,
+        "AdUzunlugu": 16,
+        "Sure": "2 sa 14 dk"
+      },
+      {
+        "FilmAdi": "Gece Yarısı",
+        "VizyonTarihiUzun": "04 Aralık 2026, Cuma",
+        "VizyonYili": 2026,
+        "VizyonAyi": 12,
+        "AdUzunlugu": 11,
+        "Sure": "1 sa 39 dk"
+      },
+      {
+        "FilmAdi": "Rüzgarın İzinde",
+        "VizyonTarihiUzun": "11 Aralık 2026, Cuma",
+        "VizyonYili": 2026,
+        "VizyonAyi": 12,
+        "AdUzunlugu": 15,
+        "Sure": "1 sa 32 dk"
+      },
+      {
+        "FilmAdi": "Kar Tanesi",
+        "VizyonTarihiUzun": "18 Aralık 2026, Cuma",
+        "VizyonYili": 2026,
+        "VizyonAyi": 12,
+        "AdUzunlugu": 10,
+        "Sure": "1 sa 45 dk"
+      },
+      {
+        "FilmAdi": "Kayıp Mektup",
+        "VizyonTarihiUzun": "25 Aralık 2026, Cuma",
+        "VizyonYili": 2026,
+        "VizyonAyi": 12,
+        "AdUzunlugu": 12,
+        "Sure": "2 sa 0 dk"
+      }
+    ]
+  },
+  {
+    "no": "S12",
+    "baslik": "Hic bilet almamis musteriler (LEFT JOIN ... IS NULL)",
+    "sql": "SELECT m.MusteriNo,\n       m.Ad + N' ' + m.Soyad AS Musteri,\n       m.Eposta,\n       FORMAT(m.KayitTarihi, N'dd.MM.yyyy') AS KayitTarihi\nFROM dbo.MUSTERI AS m\nLEFT JOIN dbo.BILET AS b ON b.MusteriNo = m.MusteriNo\nWHERE b.BiletNo IS NULL\nORDER BY m.MusteriNo;",
+    "kolonlar": [
+      "MusteriNo",
+      "Musteri",
+      "Eposta",
+      "KayitTarihi"
+    ],
+    "satirlar": [
+      {
+        "MusteriNo": 16,
+        "Musteri": "Ece Yalçın",
+        "Eposta": "ece.yalcin@example.com",
+        "KayitTarihi": "24.12.2026"
+      }
+    ]
+  },
+  {
+    "no": "S13",
+    "baslik": "Filmlerin oyuncu ve tur sayilari (iliskili alt sorgular)",
+    "sql": "SELECT f.FilmAdi,\n       (SELECT COUNT(*) FROM dbo.FILM_OYUNCU AS fo WHERE fo.FilmNo = f.FilmNo) AS OyuncuSayisi,\n       (SELECT COUNT(*) FROM dbo.FILM_TUR    AS ft WHERE ft.FilmNo = f.FilmNo) AS TurSayisi\nFROM dbo.FILM AS f\nORDER BY OyuncuSayisi DESC, f.FilmAdi;",
+    "kolonlar": [
+      "FilmAdi",
+      "OyuncuSayisi",
+      "TurSayisi"
+    ],
+    "satirlar": [
+      {
+        "FilmAdi": "Ege'de Bir Yaz",
+        "OyuncuSayisi": 4,
+        "TurSayisi": 2
+      },
+      {
+        "FilmAdi": "Kayıp Mektup",
+        "OyuncuSayisi": 4,
+        "TurSayisi": 2
+      },
+      {
+        "FilmAdi": "Kayıp Şehrin Işıkları",
+        "OyuncuSayisi": 4,
+        "TurSayisi": 2
+      },
+      {
+        "FilmAdi": "Zamanın Kapıları",
+        "OyuncuSayisi": 4,
+        "TurSayisi": 2
+      },
+      {
+        "FilmAdi": "Camdan Ev",
+        "OyuncuSayisi": 3,
+        "TurSayisi": 2
+      },
+      {
+        "FilmAdi": "Deniz Feneri",
+        "OyuncuSayisi": 3,
+        "TurSayisi": 2
+      },
+      {
+        "FilmAdi": "Gece Yarısı",
+        "OyuncuSayisi": 3,
+        "TurSayisi": 2
+      },
+      {
+        "FilmAdi": "Kar Tanesi",
+        "OyuncuSayisi": 3,
+        "TurSayisi": 2
+      },
+      {
+        "FilmAdi": "Kırmızı Ay",
+        "OyuncuSayisi": 3,
+        "TurSayisi": 2
+      },
+      {
+        "FilmAdi": "Rüzgarın İzinde",
+        "OyuncuSayisi": 3,
+        "TurSayisi": 2
+      },
+      {
+        "FilmAdi": "Son Tren",
+        "OyuncuSayisi": 3,
+        "TurSayisi": 2
+      },
+      {
+        "FilmAdi": "Yedi Tepeler",
+        "OyuncuSayisi": 3,
+        "TurSayisi": 2
+      }
+    ]
+  }
+]
