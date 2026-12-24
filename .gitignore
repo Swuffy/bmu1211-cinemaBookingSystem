@@ -1,0 +1,15 @@
+# Node / Electron
+node_modules/
+app/node_modules/
+app/dist/
+npm-debug.log*
+
+# Kullanicinin yerel ayarlari (baglanti bilgileri ve parola icerebilir)
+app/data/
+
+# Yedek ve gecici dosyalar
+*.bak
+*.tmp
+~$*
+Thumbs.db
+.DS_Store
