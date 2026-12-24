@@ -9,6 +9,7 @@
     sayfa: 'filmler',
     filmler: [],
     seanslar: [],
+    salonSeanslar: [],
     tarifeler: [],
     gorunenMusteriler: [],
     seciliSeansNo: null,
@@ -99,7 +100,7 @@
     if (d.veritabaniHazir) {
       nokta.classList.add('hazir');
       $('#durum-metni').textContent = 'Bağlı';
-      nokta.title = 'Veritabanı bağlantısı kuruldu · ' + (d.ayarlar.database || 'SinemaDB');
+      nokta.title = 'Veritabanı bağlantısı hazır.';
       bant.classList.add('gizli');
       bant.classList.remove('hata');
     } else if (d.sunucuErisilebilir) {
@@ -141,10 +142,9 @@
       state.tarifeler = tarifeler;
       state.gorunenMusteriler = musteriler;
       state.filmler = filmler;
-      if (!state.seciliTarifeNo && tarifeler.length) state.seciliTarifeNo = tarifeler[0].TarifeNo;
+      varsayilanTarifeAyarla();
       turFiltresiniDoldur();
       filmSelectDoldur();
-      tarifeSecenekleriniCiz();
       musteriListesiniCiz();
       filmleriCiz();
       await seanslariYukle();
@@ -210,14 +210,13 @@
     });
     $('#film-bos').classList.toggle('gizli', liste.length > 0);
     $('#film-grid').innerHTML = liste.map((f) => {
-      const renk = (f.filmNo * 47 + 20) % 360;
       const oyuncular = f.oyuncular.length
         ? f.oyuncular.map((o) => `<li><b>${esc(o.oyuncu)}</b> — ${esc(o.rol)}</li>`).join('')
         : '<li class="soluk">Kadro bilgisi yok.</li>';
       return `
         <article class="film-kart">
           <div class="film-ust">
-            <div class="film-poster" style="--renk:${renk}">${esc(f.filmAdi.charAt(0))}</div>
+            <div class="film-poster" aria-hidden="true">${esc(f.filmAdi.charAt(0))}</div>
             <div>
               <h3>${esc(f.filmAdi)}</h3>
               <div class="film-rozetler">
@@ -688,7 +687,13 @@
   // ==========================================================================
   async function salonlariYukle() {
     try {
-      const salonlar = await api('/api/salonlar');
+      const [salonlar, seanslar] = await Promise.all([
+        api('/api/salonlar'),
+        api('/api/seanslar')
+      ]);
+      state.salonSeanslar = seanslar;
+      salonFilmleriDoldur();
+      salonDolulukCiz();
       $('#salon-grid').innerHTML = salonlar.map((s) => {
         const satirlar = new Map();
         for (const k of s.koltuklar) {
@@ -724,6 +729,46 @@
           </article>`;
       }).join('');
     } catch (hata) { toast(hata.message, 'hata'); }
+  }
+
+  function salonFilmleriDoldur() {
+    const secim = $('#salon-film');
+    const onceki = secim.value;
+    secim.innerHTML = '<option value="">Film seçin</option>' +
+      state.filmler.map((f) => `<option value="${f.filmNo}">${esc(f.filmAdi)}</option>`).join('');
+    if (state.filmler.some((f) => String(f.filmNo) === onceki)) secim.value = onceki;
+  }
+
+  function salonDolulukCiz() {
+    const filmNo = Number($('#salon-film').value);
+    const kap = $('#salon-doluluk');
+    if (!filmNo) {
+      kap.innerHTML = '<div class="bos-durum">Doluluk bilgisi için film seçin.</div>';
+      return;
+    }
+
+    const seanslar = state.salonSeanslar.filter((s) => Number(s.FilmNo) === filmNo);
+    if (!seanslar.length) {
+      kap.innerHTML = '<div class="bos-durum">Bu film için yaklaşan seans bulunmuyor.</div>';
+      return;
+    }
+
+    kap.innerHTML = seanslar.map((s) => {
+      const kapasite = Number(s.Kapasite) || 0;
+      const dolu = Number(s.SatilanKoltuk) || 0;
+      const bos = Number(s.BosKoltuk) || 0;
+      const yuzde = kapasite > 0 ? Math.min(100, (dolu / kapasite) * 100) : 0;
+      return `<article class="salon-seans">
+        <div class="salon-seans-baslik">
+          <div><b>${esc(s.SalonAdi)}</b><span>Seans ${s.SeansNo} · ${esc(tarihSaat(s.BaslangicZamani))}</span></div>
+          <strong>%${yuzde.toLocaleString('tr-TR', { maximumFractionDigits: 1 })}</strong>
+        </div>
+        <div class="salon-doluluk-iz" role="img" aria-label="%${yuzde.toLocaleString('tr-TR', { maximumFractionDigits: 1 })} dolu">
+          <span style="width:${yuzde.toFixed(1)}%"></span>
+        </div>
+        <div class="salon-seans-sayilar"><span>${sayi(dolu)} dolu</span><span>${sayi(bos)} boş</span><span>${sayi(kapasite)} koltuk</span></div>
+      </article>`;
+    }).join('');
   }
 
   // ==========================================================================
@@ -866,7 +911,6 @@
       const koltuk = state.seciliKoltuklar.get(no);
       if (!koltuk) return;
       koltuk.TarifeNo = Number(secim.value);
-      state.varsayilanTarifeNo = koltuk.TarifeNo;
       const tarife = tarifeBul(koltuk.TarifeNo);
       const satir = secim.closest('.koltuk-secim');
       const fiyat = satir && satir.querySelector('.koltuk-fiyat');
@@ -920,6 +964,7 @@
       }
     });
     $('#satis-yap').addEventListener('click', satisYap);
+    $('#salon-film').addEventListener('change', salonDolulukCiz);
 
     // Biletler
     let biletZaman = null;

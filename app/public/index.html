@@ -272,8 +272,17 @@
       <div class="sayfa-basi">
         <div>
           <h1>Salonlar</h1>
-          <p class="alt-baslik">Salon kapasiteleri KOLTUK tablosundaki koltuk sayısından hesaplanır.</p>
+          <p class="alt-baslik">Film seçerek yaklaşan seansların dolu ve boş koltuk sayılarını görüntüleyin.</p>
         </div>
+        <div class="araclar">
+          <label class="etiket-ust" for="salon-film">Film seçimi</label>
+          <select id="salon-film" class="girdi secim genis">
+            <option value="">Film seçin</option>
+          </select>
+        </div>
+      </div>
+      <div id="salon-doluluk" class="salon-doluluk">
+        <div class="bos-durum">Doluluk bilgisi için film seçin.</div>
       </div>
       <div id="salon-grid" class="salon-grid"></div>
     </section>

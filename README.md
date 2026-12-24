@@ -47,13 +47,13 @@ SQL Server üzerinde çalışan, sinema salonlarının film, seans, koltuk ve bi
 ### Uygulama (Node.js + Express + Electron)
 
 - **6 ekranlık Türkçe arayüz:** Filmler, Seanslar, Bilet Satışı, Biletler, Raporlar, Salonlar. Tamamen çevrimdışı çalışır (CDN yoktur).
-- **Türkçe koyu sinema teması**, sekmeli gezinme, film arama/tür filtresi, oyuncu kadrosu, seans gün/tarih/salon filtreleri.
-- **Koltuk haritası:** perdeye göre yerleşim, normal / VIP / engelli koltuk renkleri, satılmış koltuklar, en fazla 10 koltuk seçimi, seçilen koltukların çipleri, tarife seçimi, toplam tutar.
+- **Sade koyu arayüz:** nötr yüzeyler, belirgin odak durumları ve sınırlı vurgu rengiyle; erişilebilir bileşen varsayımları için [shadcn/ui](https://github.com/shadcn-ui/ui) yaklaşımından esinlenir, harici UI bağımlılığı kullanmaz. Sekmeli gezinme, film arama/tür filtresi, oyuncu kadrosu ve seans filtreleri bulunur.
+- **Koltuk haritası:** perdeye göre yerleşim, normal / VIP / engelli koltuk renkleri, satılmış koltuklar, en fazla 10 koltuk seçimi. Her koltuğa ayrı tarife atanır ve toplam anlık hesaplanır.
 - **Bilet satışı tek işlemdedir:** Çoklu koltuk seçimi `POST /api/biletler` içinde tek bir SQL işlemi (`BEGIN TRAN ... COMMIT`) ile satılır; koltuklardan biri doluysa tüm işlem geri alınır.
 - **Müşteri işlemleri:** arama ve kayıtlı müşteri seçimi, formdan hızlı yeni müşteri ekleme (`usp_MusteriEkle`, benzersiz e-posta denetimi).
 - **Biletler:** arama, başlamamış seansların biletini onaylı iptal (`usp_BiletIptal`). Başlamış seansların biletleri iptal edilemez.
 - **Raporlar:** anlık özet kartları, `vw_GunlukCiro`, tarife dağılımı, film bazında hasılat çubukları, `vw_SalonDoluluk` tablosu ve son denetim hareketleri (`BILET_HAREKET`).
-- **Salonlar:** kapasite `KOLTUK` tablosundan hesaplanır, salonun koltuk planı görsel olarak çizilir.
+- **Salonlar:** film seçildiğinde yaklaşan seanslar için salon bazında dolu/boş koltuk sayıları ve doluluk oranı gösterilir; kapasite `KOLTUK` tablosundan hesaplanır ve koltuk planı çizilir.
 - **Bağlantı ayarları:** Sunucu (`(localdb)\MSSQLLocalDB`, `localhost`, `.\\SQLEXPRESS`, sınıf sunucusu IP'si...), veritabanı adı, ODBC sürücüsü, Windows veya SQL Server kimlik doğrulaması, şifreli bağlantı seçeneği. Ayarlar arayüzden değiştirilebilir ve kalıcı olarak saklanır.
 - **Otomatik kurulum:** Veritabanı yoksa arayüzdeki **Veritabanını Kur** düğmesi `SinemaDB`'yi oluşturup `app/sql/kurulum.sql` betiğini (tablolar + örnek veri + görünümler + indeksler + fonksiyonlar + yordamlar + tetikleyiciler) çalıştırır.
 - **Hata mesajları Türkçedir:** Yordamların `THROW` mesajları ve uygulama doğrulamaları kullanıcıya doğrudan iletilir.
@@ -180,9 +180,9 @@ npm run exe           # portable exe üretir: dist\SinemaBiletSistemi-1.0.0-x64.
 
 | | |
 |---|---|
-| ![](docs/ekran-goruntuleri/02-seanslar.jpg) Seans programı | ![](docs/ekran-goruntuleri/03-bilet-satisi.jpg) Koltuk haritalı bilet satışı |
+| ![](docs/ekran-goruntuleri/02-seanslar.jpg) Seans programı | ![](docs/ekran-goruntuleri/03-bilet-satisi.jpg) Koltuk başına tarife ile bilet satışı |
 | ![](docs/ekran-goruntuleri/04-biletler.jpg) Bilet listesi ve iptal | ![](docs/ekran-goruntuleri/05-raporlar.jpg) Raporlar |
-| ![](docs/ekran-goruntuleri/06-salonlar.jpg) Salonlar ve koltuk planları | ![](docs/ekran-goruntuleri/07-ayarlar.jpg) Bağlantı ayarları |
+| ![](docs/ekran-goruntuleri/06-salonlar.jpg) Film bazında seans dolulukları ve salon planları | ![](docs/ekran-goruntuleri/07-ayarlar.jpg) Bağlantı ayarları |
 
 ## Masaüstü exe oluşturma
 
@@ -240,7 +240,7 @@ Ayarlar JSON olarak saklanır:
 | GET | `/api/musteriler?q=` | Müşteri arama |
 | POST | `/api/musteriler` | Yeni müşteri (`usp_MusteriEkle`) |
 | GET | `/api/biletler?q=&limit=` | Bilet listesi (film, salon, koltuk, müşteri, tarife) |
-| POST | `/api/biletler` | `{seansNo, koltuklar[], musteriNo, tarifeNo}` — tek işlemde çoklu bilet (`usp_BiletSat`) |
+| POST | `/api/biletler` | `{seansNo, koltuklar:[{koltukNo, tarifeNo}, ...], musteriNo}` — koltuk başına tarife; eski `{koltuklar:[koltukNo, ...], tarifeNo}` biçimi de desteklenir |
 | POST | `/api/biletler/:id/iptal` | Bilet iptali (`usp_BiletIptal`) |
 | GET | `/api/salonlar` | Salon bilgileri, kapasite (`COUNT(KOLTUK)`) ve koltuk planı |
 | GET | `/api/raporlar` | Özet, `vw_GunlukCiro`, `vw_SalonDoluluk`, film hasılatı, tarife dağılımı, son hareketler |

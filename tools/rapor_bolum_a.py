@@ -96,8 +96,10 @@ def ozet(doc):
     paragraf(doc,
              "Uygulama tarafında Node.js/Express ile yazılmış yerel bir REST API ve bu API'yi kullanan, "
              "CDN'siz ve tamamen Türkçe bir web arayüzü geliştirilmiştir. Arayüz; film listesi, seans "
-             "programı, koltuk haritası üzerinden çoklu bilet satışı, bilet iptali, raporlar, salon "
-             "kapasiteleri ve bağlantı ayarları ekranlarından oluşur. Electron ile paketlenen portable "
+             "programı, koltuk haritası üzerinden çoklu bilet satışı, her koltuğa ayrı tarife atama, "
+             "bilet iptali, raporlar ve bağlantı ayarları ekranlarından oluşur. Salonlar ekranında film "
+             "seçilerek yaklaşan seansların dolu/boş koltuk sayıları ve doluluk oranı incelenebilir. "
+             "Electron ile paketlenen portable "
              "exe, sunucuyu ve veritabanı bağlantısını kullanıcı hiçbir terminal komutu çalıştırmadan "
              "otomatik olarak başlatır. Tüm betik boş bir SQL Server sunucusunda baştan sona hatasız "
              "çalışmış, beklenen hata senaryoları ilgili hata numaralarıyla doğrulanmıştır.")
@@ -128,7 +130,8 @@ def bolum_1(doc, num):
                 "örneklerini, sorguları, görünüm, indeks, fonksiyon, yordam ve tetikleyicileri, güvenlik, "
                 "işlem yönetimi ve yedekleme bölümlerini içeren tam T-SQL betiği.")
     madde(doc, "**Web arayüzü (`app/public`):** Filmleri, seansları, koltuk haritasını, biletleri, "
-                "raporları ve salonları gösteren; bilet satışı ve iptalini yapabilen Türkçe tek sayfalık uygulama.")
+                "raporları ve salonları gösteren Türkçe tek sayfalık uygulama. Her koltuğa ayrı tarife "
+                "uygular; seçilen filmin seans doluluklarını salon bazında gösterir.")
     madde(doc, "**Yerel sunucu (`app/server.js`, `app/db.js`):** Express ile yazılmış REST API; SQL Server'a "
                 "ODBC üzerinden bağlanır, veritabanı yoksa otomatik kurulum sunar.")
     madde(doc, "**Masaüstü uygulaması (`app/electron` + portable exe):** Sunucuyu rastgele bir yerel portta "

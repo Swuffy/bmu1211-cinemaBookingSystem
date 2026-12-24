@@ -17,16 +17,16 @@ SEKIL = KOK / "docs" / "sekiller"
 EKRAN = KOK / "docs" / "ekran-goruntuleri"
 
 W, H = 13.333, 7.5
-BG = RGBColor(0x0F, 0x1B, 0x2D)
-PANEL = RGBColor(0x17, 0x26, 0x3D)
-PANEL2 = RGBColor(0x1E, 0x30, 0x4B)
-AMBER = RGBColor(0xF5, 0xB3, 0x35)
-WHITE = RGBColor(0xF1, 0xF5, 0xF9)
-MUTED = RGBColor(0x9F, 0xB0, 0xC6)
-GREEN = RGBColor(0x34, 0xD3, 0x99)
+BG = RGBColor(0x09, 0x09, 0x0B)
+PANEL = RGBColor(0x11, 0x11, 0x14)
+PANEL2 = RGBColor(0x18, 0x18, 0x1B)
+AMBER = RGBColor(0xD3, 0xA8, 0x5F)
+WHITE = RGBColor(0xFA, 0xFA, 0xFA)
+MUTED = RGBColor(0xA1, 0xA1, 0xAA)
+GREEN = RGBColor(0x4A, 0xDE, 0x80)
 RED = RGBColor(0xF8, 0x71, 0x71)
-BLUE = RGBColor(0x60, 0xA5, 0xFA)
-LINE = RGBColor(0x2B, 0x3F, 0x5C)
+BLUE = RGBColor(0x93, 0xC5, 0xFD)
+LINE = RGBColor(0x2A, 0x2A, 0x2E)
 
 
 def yazi(cerceve, metin, boy=18, renk=WHITE, kalin=False, italik=False, font="Segoe UI"):
@@ -237,10 +237,7 @@ def tablo_ekle(slayt, kolonlar, satirlar, x, y, w, genislikler=None, boy=12.5, b
 
 def slayt_kapak(prs):
     s = slayt_arka_plani(prs)
-    # dekoratif bloklar
-    kutu(s, 0.0, 0.0, 0.22, H, AMBER, yuvarlak=False)
-    kutu(s, 9.1, 0.0, 4.23, H, PANEL, yuvarlak=False)
-    kutu(s, 9.1, 0.0, 0.04, H, LINE, yuvarlak=False)
+    kutu(s, 0.85, 1.28, 0.72, 0.035, AMBER, yuvarlak=False)
     tb = s.shapes.add_textbox(Inches(0.85), Inches(0.75), Inches(7.8), Inches(0.4))
     yazi(tb, "BMU1211 – VERİTABANI VE YÖNETİMİ  •  DÖNEM PROJESİ", 13, AMBER, kalin=True)
     tb = s.shapes.add_textbox(Inches(0.82), Inches(1.55), Inches(8.0), Inches(2.3))
@@ -251,16 +248,8 @@ def slayt_kapak(prs):
     r.font.size = Pt(46); r.font.bold = True; r.font.color.rgb = WHITE; r.font.name = "Segoe UI"
     tb = s.shapes.add_textbox(Inches(0.85), Inches(3.85), Inches(7.8), Inches(0.5))
     yazi(tb, "Veritabanı Tasarımı, T-SQL Uygulaması ve Masaüstü Arayüz", 19, MUTED, italik=True)
-    # ozellik cipleri
-    cipler = ["12 Tablo", "13 Sorgu", "5 Görünüm", "5 Yordam", "3 Tetikleyici", "Electron Exe"]
-    x = 0.85
-    for cip in cipler:
-        gen = 0.26 + len(cip) * 0.086
-        kutu(s, x, 4.75, gen, 0.42, PANEL2, LINE, True)
-        tb = s.shapes.add_textbox(Inches(x), Inches(4.8), Inches(gen), Inches(0.32))
-        p = yazi(tb, cip, 11, AMBER, kalin=True)
-        p.alignment = PP_ALIGN.CENTER
-        x += gen + 0.12
+    tb = s.shapes.add_textbox(Inches(0.85), Inches(4.8), Inches(7.8), Inches(0.32))
+    yazi(tb, "12 tablo  ·  13 sorgu  ·  5 görünüm  ·  5 yordam  ·  Electron", 12, MUTED)
     tb = s.shapes.add_textbox(Inches(0.85), Inches(6.15), Inches(7.8), Inches(0.9))
     tf = tb.text_frame
     tf.word_wrap = True
@@ -272,25 +261,24 @@ def slayt_kapak(prs):
         p = tf.paragraphs[0] if satir.startswith("Takım") else tf.add_paragraph()
         r = p.add_run(); r.text = satir
         r.font.size = Pt(boy); r.font.color.rgb = renk; r.font.name = "Segoe UI"
-    # sag panel: SQL Server + katmanlar
+    # Sistem özeti
     tb = s.shapes.add_textbox(Inches(9.45), Inches(0.85), Inches(3.5), Inches(0.4))
     yazi(tb, "SİSTEME BAKIŞ", 12, MUTED, kalin=True)
     ogeler = [
-        ("SQL Server", "12 tablo • 11 FK • 2 M:N ara tablo", AMBER),
-        ("T-SQL Nesneleri", "Görünüm, indeks, fonksiyon, yordam, tetikleyici", BLUE),
-        ("Güvenlik", "3 rol • GRANT / DENY • EXECUTE AS", GREEN),
-        ("İşlem & Yedek", "COMMIT / ROLLBACK • BACKUP / RESTORE", RED),
-        ("Uygulama", "Express API + Türkçe arayüz + Electron exe", WHITE),
+        ("SQL Server", "12 tablo · 11 FK · 2 M:N ara tablo"),
+        ("T-SQL", "Görünüm · indeks · fonksiyon · yordam · tetikleyici"),
+        ("Güvenlik", "3 rol · GRANT / DENY · EXECUTE AS"),
+        ("İşlem ve yedek", "COMMIT / ROLLBACK · BACKUP / RESTORE"),
+        ("Uygulama", "Express API · Türkçe arayüz · Electron"),
     ]
     y = 1.35
-    for bas, alt, renk in ogeler:
-        kutu(s, 9.45, y, 3.45, 0.95, PANEL2, LINE, True)
-        kutu(s, 9.45, y, 0.07, 0.95, renk, yuvarlak=False)
-        tb = s.shapes.add_textbox(Inches(9.65), Inches(y + 0.1), Inches(3.15), Inches(0.36))
-        yazi(tb, bas, 14.5, renk, kalin=True)
-        tb = s.shapes.add_textbox(Inches(9.65), Inches(y + 0.46), Inches(3.15), Inches(0.42))
+    for bas, alt in ogeler:
+        kutu(s, 9.15, y, 3.75, 0.93, PANEL, LINE, True)
+        tb = s.shapes.add_textbox(Inches(9.38), Inches(y + 0.12), Inches(3.3), Inches(0.32))
+        yazi(tb, bas, 13.5, WHITE, kalin=True)
+        tb = s.shapes.add_textbox(Inches(9.38), Inches(y + 0.48), Inches(3.3), Inches(0.35))
         yazi(tb, alt, 10.5, MUTED)
-        y += 1.08
+        y += 1.03
     return s
 
 
@@ -332,7 +320,7 @@ def slayt_amac(prs, no, toplam):
     ], 0.85, 1.55, 7.2, 4.6, boy=16.5)
     kart(s, 8.45, 1.55, 4.0, 2.35, "Teslim Edilenler", [
         "**SQL betiği:** `BMU1211_TakimNN_Betik.sql`",
-        "**Web arayüzü:** 6 sekme, koltuk haritası",
+        "**Web arayüzü:** 6 sekme, koltuk başına tarife, salon doluluğu",
         "**Express API + MSSQL** bağlantı katmanı",
         "**Electron portable exe** (~115 MB)",
         "**Rapor + sunum** (docx/pdf, pptx/pdf)",
@@ -570,7 +558,7 @@ def slayt_uygulama_1(prs, no, toplam):
         r = p.add_run(); r.text = bas
         r.font.size = Pt(12); r.font.color.rgb = WHITE; r.font.name = "Segoe UI"; r.font.bold = True
     kart(s, 0.8, 5.55, 3.65, 1.15, "Koltuk Haritası", [
-        "Normal / VIP / Engelli / Satılmış renkleri; en fazla 10 koltuk; toplam anlık hesaplanır.",
+        "Her koltuğun tarifesi ve fiyatı bağımsız seçilir; toplam anlık hesaplanır.",
     ], AMBER, 13.5, 10.5)
     kart(s, 4.85, 5.55, 3.65, 1.15, "Tek İşlemde Çoklu Satış", [
         "Koltuklardan biri doluysa tüm satış geri alınır; Türkçe hata mesajı gösterilir.",
@@ -588,7 +576,7 @@ def slayt_uygulama_2(prs, no, toplam):
     yerlesim = [
         (EKRAN / "04-biletler.jpg", "Biletler: arama ve onaylı iptal", 0.8, 1.5, 5.75, 2.25),
         (EKRAN / "05-raporlar.jpg", "Raporlar: özet, ciro, hasılat, doluluk", 6.85, 1.5, 5.65, 2.25),
-        (EKRAN / "06-salonlar.jpg", "Salonlar: kapasite KOLTUK'tan sayılır", 0.8, 4.15, 5.75, 2.25),
+        (EKRAN / "06-salonlar.jpg", "Salonlar: film bazında seans doluluğu", 0.8, 4.15, 5.75, 2.25),
         (EKRAN / "07-ayarlar.jpg", "Ayarlar: sunucu, sürücü, kimlik doğrulama", 6.85, 4.15, 5.65, 2.25),
     ]
     for yol, bas, x, y, w, h in yerlesim:
@@ -608,7 +596,7 @@ def slayt_api_exe(prs, no, toplam):
         "`GET /api/filmler`, `/api/seanslar`, `/api/seanslar/:id/koltuklar`",
         "`GET /api/tarifeler`, `/api/musteriler?q=`, `/api/biletler?q=`",
         "`POST /api/musteriler` – `usp_MusteriEkle`",
-        "`POST /api/biletler` – çoklu koltuk, tek işlem",
+        "`POST /api/biletler` – koltuk başına tarife, tek işlem",
         "`POST /api/biletler/:id/iptal` – `usp_BiletIptal`",
         "`GET /api/salonlar`, `/api/raporlar`, `/api/ozet`",
         "`POST /api/ayarlar`, `POST /api/kurulum`",

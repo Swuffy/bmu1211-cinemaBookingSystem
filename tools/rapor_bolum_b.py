@@ -406,10 +406,10 @@ def bolum_10(doc, num):
     paragraf(doc,
              "**Bilet satışı (Şekil 10.3):** Seçilen seansın salon planı `KOLTUK` tablosundan çizilir. Koltuklar "
              "normal, VIP, engelli ve satılmış durumlarına göre renklendirilir; perde yönü ve sıra numaraları "
-             "gösterilir. En fazla 10 koltuk seçilebilir. Tarife seçilir, kayıtlı müşteri aranır veya yeni müşteri "
-             "formu doldurulur; toplam tutar anlık hesaplanır. **Biletleri Sat** düğmesi seçilen koltukların "
-             "tamamını tek işlemde satar.")
-    sekil(doc, EKRAN / "03-bilet-satisi.jpg", num.sekil("Bilet satışı ekranı: koltuk haritası, tarife ve müşteri seçimi"), 14.2)
+             "gösterilir. En fazla 10 koltuk seçilebilir. Her koltuğun tarifesi ayrı belirlenir; fiyat ve toplam "
+             "anlık güncellenir. Kayıtlı müşteri aranabilir veya yeni müşteri eklenebilir. **Bileti Satın Al** "
+             "düğmesi seçilen koltukların tamamını tek işlemde satar.")
+    sekil(doc, EKRAN / "03-bilet-satisi.jpg", num.sekil("Bilet satışı: koltuk başına tarife, koltuk haritası ve müşteri seçimi"), 14.2)
 
     paragraf(doc,
              "**Biletler (Şekil 10.4):** Satılmış biletler film, salon, koltuk, müşteri, tarife ve fiyat "
@@ -425,10 +425,10 @@ def bolum_10(doc, num):
     sekil(doc, EKRAN / "05-raporlar.jpg", num.sekil("Raporlar ekranı: özet kartları ve grafikler"), 14.2)
 
     paragraf(doc,
-             "**Salonlar (Şekil 10.6):** Her salonun kapasitesi `KOLTUK` tablosundan `COUNT(*)` ile hesaplanır; "
-             "ayrı bir kapasite sütunu tutulmadığı için koltuk planı ile kapasite her zaman tutarlıdır. Salon "
-             "kartlarında koltuk tipi dağılımı ve görsel oturma planı yer alır.")
-    sekil(doc, EKRAN / "06-salonlar.jpg", num.sekil("Salonlar ekranı: kapasite ve koltuk planları"), 14.2)
+             "**Salonlar (Şekil 10.6):** Film seçildiğinde yaklaşan seanslar salon ve başlangıç saatine göre "
+             "dolu/boş koltuk sayıları ve yüzde dolulukla listelenir. Salon kartlarında kapasite `KOLTUK` "
+             "tablosundan hesaplanır; koltuk tipi dağılımı ve görsel oturma planı da gösterilir.")
+    sekil(doc, EKRAN / "06-salonlar.jpg", num.sekil("Salonlar ekranı: film seçimine göre seans dolulukları ve koltuk planları"), 14.2)
 
     paragraf(doc,
              "**Ayarlar (Şekil 10.7):** Veritabanı sunucusu, veritabanı adı, ODBC sürücüsü, kimlik doğrulama türü "
@@ -575,7 +575,7 @@ def bolum_11(doc, num):
               ["Aynı koltukların tekrar satılması", "400 ve Türkçe hata mesajı; koltuklar boş kalır", "Başarılı; \"Bu koltuk bu seans için zaten satılmış.\" döndü, geri alma sonrası koltuklar boştu"],
               ["Bilet iptali", "Bilet silinir, denetim kaydına `IPTAL` yazılır", "Başarılı; iptal onayı sonrası bilet listeden kalktı"],
               ["Raporlar", "Özet, günlük ciro, doluluk, film hasılatı, hareketler", "Başarılı; tüm grafik ve tablolar doldu"],
-              ["Salonlar", "Kapasite `KOLTUK` tablosundan hesaplanır", "Başarılı; 5 salon ve koltuk planı görüntülendi"],
+              ["Salonlar", "Film seçimiyle seansların salon bazlı dolu/boş sayısı ve oranı gösterilir", "Başarılı; seçilen film için yaklaşan seansların doluluk kartları ve koltuk planları görüntülendi"],
               ["Arayüz konsolu", "JavaScript hatası ve güvenlik uyarısı olmamalı", "Konsol hatasız; CSP meta etiketi sonrası uyarı görülmedi"],
               ["Portable exe", "Kendi sunucusunu başlatıp arayüzü açmalı", "Başarılı; rastgele portta sunucu açıldı, `/api/durum` hazır döndü"],
           ],
