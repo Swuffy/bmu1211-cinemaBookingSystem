@@ -24,6 +24,7 @@ SQL Server üzerinde çalışan, sinema salonlarının film, seans, koltuk ve bi
 
 ## Özellikler
 
+
 ### Veritabanı (MSSQL / T-SQL)
 
 - **12 tablo** (11'i FK ile bağlı + 1 denetim tablosu), en az 5–10 örnek satır (arama/kod tabloları dâhil).
