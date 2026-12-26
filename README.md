@@ -10,6 +10,7 @@ SQL Server üzerinde çalışan, sinema salonlarının film, seans, koltuk ve bi
 
 ## İçindekiler
 
+
 - [Özellikler](#özellikler)
 - [Klasör yapısı](#klasör-yapısı)
 - [Veritabanı tasarımı](#veritabanı-tasarımı)
